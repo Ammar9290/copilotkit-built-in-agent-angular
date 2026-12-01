@@ -22,7 +22,7 @@ import {
   writeFailureLog,
   type LogSource,
 } from './failure-evidence';
-import { trimClipHead } from './trim-head';
+import { encodeClipH264, h264Enabled, trimClipHead } from './trim-head';
 import { generateIdeHtml, type IdeTabConfig } from './ide/generator';
 import { setFast } from './fast';
 import { pageStatuses } from './working';
@@ -644,10 +644,16 @@ export class RecordingEngine {
         await video.saveAs(finalWebm);
         resetTimeline();
         // Cut the still doc page at the head (starts ~1 s before the first cursor move).
-        trimClipHead(finalWebm, firstCursorMoveS());
+        let finalClip = finalWebm;
+        if (h264Enabled()) {
+          finalClip = encodeClipH264(finalWebm, firstCursorMoveS());
+          savedFilename = basename(finalClip);
+        } else {
+          trimClipHead(finalWebm, firstCursorMoveS());
+        }
         await video.delete().catch(() => {});
         if (announceSuccess) {
-          console.log(`\n🎥 [RECORDING SUCCESSFUL]: ${finalWebm}\n`);
+          console.log(`\n🎥 [RECORDING SUCCESSFUL]: ${finalClip}\n`);
         }
       } catch (err) {
         console.warn(`Video save note: ${err}`);
