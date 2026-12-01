@@ -28,7 +28,6 @@ import {
 } from '../features/built-in-agent/agent-options';
 import { AgentPickerChatComponent } from '../features/built-in-agent/agent-picker-chat.component';
 import { CssScopedChatComponent } from '../features/custom-look-and-feel/css-scoped-chat.component';
-import { HeadlessChatComponent } from '../features/custom-look-and-feel/headless-chat.component';
 import { SupportChatComponent as SlotsSupportChatComponent } from '../features/custom-look-and-feel/slots-support-chat.component';
 import { IncidentToolComponent } from '../features/generative-ui/incident-tool.component';
 import {
@@ -96,15 +95,22 @@ export class CssDemo {}
 })
 export class SlotsDemo {}
 
+// CHANGED: the Headless UI page's verbatim code fails `ng serve` compile with today's packages
+// (FINDINGS.md #5) and took the whole app down; it is isolated in frontend-headless/ (ng serve :4351)
+// so the other pages can film. This route only says so and forwards there.
 @Component({
-  imports: [DemoFrame, HeadlessChatComponent],
+  imports: [DemoFrame],
   template: `
     <app-demo-frame backTo="/custom-look-and-feel/headless-ui">
-      <div class="demo-panel h-full overflow-y-auto p-4"><app-headless-chat /></div>
+      <p class="p-4">This demo runs in <code>frontend-headless/</code> (:4351): its verbatim code fails <code>ng serve</code> (FINDINGS.md #5).</p>
     </app-demo-frame>
   `,
 })
-export class HeadlessUiDemo {}
+export class HeadlessUiDemo {
+  constructor() {
+    if (typeof window !== 'undefined') window.location.replace('http://localhost:4351/custom-look-and-feel/headless-ui/demo');
+  }
+}
 
 @Component({
   imports: [DemoFrame, ConversationsComponent],

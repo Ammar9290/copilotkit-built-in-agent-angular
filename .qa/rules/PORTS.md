@@ -114,6 +114,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8430 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /mcp, /voice, /auth mounts |
 |  | 8431 | agent server (backend/agent_server.py, create_antigravity_app): /default, /interrupt, /subagents, /health |
 | copilotkit-built-in-agent-angular (`built-in-agent/angular`) | 4350 | frontend (ng serve) |
+|  | 4351 | ng serve for frontend-headless/ (Headless UI page only) |
 |  | 8450 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Intelligence) and /api/copilotkit-builtin |
 |  | 8451 | Express single-route sample runtime |
 |  | 8452 | snippet runtime: Copilot Runtime — Setting up the runtime |
@@ -145,3 +146,10 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8352 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Claude agent |
 |  | 8353 | Claude Agent SDK agent server (agent/src/rn-server.ts, Node) |
 |  | 8359 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-built-in-agent-react (`built-in-agent/react`) | 3360 | frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*) |
+|  | 8471 | MCP reference server, Streamable HTTP (server-everything; doc/source 3001), stand-in for the MCP Servers page's hosts |
+|  | 8472 | MCP reference server, SSE (server-everything; doc/source 3002) |
+|  | 8473 | MCP Apps reference server (npm run mcp:apps; not used by the current doc, not started) |
+| copilotkit-built-in-agent-vue (`built-in-agent/vue`) | 5180 | frontend (Vite; doc: 5173, via --port) |
+|  | 8480 | Copilot Runtime (backend/server.ts; doc: 8200, via PORT): /api/copilotkit, -single, -supersede, -sqlite, local MCP stand-ins |
+|  | 8481 | stand-in remote AG-UI agent (backend/harness/remote-agui-server.ts; doc: 8000), HttpAgent target |

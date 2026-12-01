@@ -20,6 +20,7 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 
 - Ports (never 3000 / 8000):
   - **4350**: frontend (ng serve)
+  - **4351**: ng serve for frontend-headless/ (Headless UI page only)
   - **8450**: Copilot Runtime (frontend/server.ts): /api/copilotkit (Intelligence) and /api/copilotkit-builtin
   - **8451**: Express single-route sample runtime
   - **8452**: snippet runtime: Copilot Runtime — Setting up the runtime
@@ -35,6 +36,7 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 - Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8450); the browser posts to it across origins.
 - No agent process: BuiltInAgent runs inside the runtime and calls the model (openai:gpt-6-luna, as the docs write it).
 - Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo`.
+- The Headless UI page runs alone in `frontend-headless/` (4351): its verbatim code fails `ng serve` (FINDINGS.md #5).
 - Page statuses are taken from the team QA doc, not probed.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, and for a working page its clip.

@@ -25,3 +25,10 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.89.0 (`@copilotkit/c
 - **Doc:** `new BuiltInAgent({ ..., mcpServers: [...] })` snippets (SSE, Streamable HTTP, user-managed clients, tool caching); none sets `maxSteps`.
 - **Result:** the agent calls the MCP tool and the run ends with no reply. Harness note: "No snippet sets maxSteps, so each run stops at the MCP tool call without an answer. Dynamic authentication and Combining with mcpServers use undefined identifiers and are not mounted."
 - HARNESS: the doc's placeholder MCP hosts are replaced by the local `mcp-server/` (:8460).
+
+### [Headless UI](https://docs.copilotkit.ai/angular/custom-look-and-feel/headless-ui)
+**#5 The page's headless chat does not compile with `ng serve` on today's packages.**
+- **Doc:** `await this.copilotKit.core.runAgent({ agent });` (agent from `injectAgentStore("default")`), with the quickstart's `@copilotkit/angular` install.
+- **Error:** `TS2739: Type 'AbstractAgent' is missing the following properties from type 'AbstractAgent': _threadId, _maxEnforcedEntries, maxEnforcedEntries` at the `runAgent` line; `ng serve` never serves the app.
+- Cause: `@copilotkit/angular` 0.6.0 pins `@ag-ui/client` 1.0.2, while `@copilotkit/core` latest uses `@ag-ui/client` 1.0.5. Worked on the older lockfile (`@copilotkit/core` 1.85.0), so CI (npm `latest`) breaks where the team doc says ✅.
+- HARNESS: the page runs in its own app (`frontend-headless/`, :4351, unpatched) because the compile error took the whole frontend down.

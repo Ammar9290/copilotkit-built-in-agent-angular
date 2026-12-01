@@ -114,7 +114,7 @@ export class SlotsPage {}
         </p>
       </ui-try-it>
       <ui-panel heading="Build a headless chat">
-        <ui-source path="src/app/features/custom-look-and-feel/headless-chat.component.ts" />
+        <ui-source path="../frontend-headless/src/app/features/custom-look-and-feel/headless-chat.component.ts" /><!-- CHANGED: isolated app, FINDINGS.md #5 -->
       </ui-panel>
     </div>
   `,

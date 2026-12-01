@@ -77,13 +77,14 @@ export const PAGES = definePages([
     videoName: 'HeadlessUi',
     docPath: 'custom-look-and-feel/headless-ui',
     route: 'custom-look-and-feel/headless-ui',
-    ideFile: 'frontend/src/app/features/custom-look-and-feel/headless-chat.component.ts',
+    ideFile: 'frontend-headless/src/app/features/custom-look-and-feel/headless-chat.component.ts', // HARNESS: isolated app (compile break)
     startLine: 1,
     endLine: 59,
     extraTabs: [],
     prompt: 'Hi! What are three colors of the rainbow? Answer in one line.',
     waitAfterPromptMs: 3000,
     timeouts: { replyStartMs: 120_000, replyStreamMs: 90_000 },
+    demoMayError: true, // FINDINGS #5: the isolated app never compiles on today's packages, the demo shows the browser error page
   },
   {
     id: 'threads-drawer',
