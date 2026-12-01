@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "docsRoot": "https://docs.copilotkit.ai/angular",
+  "syncedAt": "2026-11-19T18:34:09.650Z",
+  "pages": {
+    "/angular": {
+      "file": "angular.md",
+      "sha256": "a45ecee8dd7703a65a2c77d4023b16688da69c65bf736e782500c9675164bdae",
+      "bytes": 8882,
+      "lines": 213,
+      "routes": [
+        "/",
+        "/quickstart",
+        "/doc-sync"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/advanced-configuration": {
+      "file": "angular__advanced-configuration.md",
+      "sha256": "8512f80ac7394035d942652d34d326466a334ab0d76061b528f502e6e0ecd8ac",
+      "bytes": 10456,
+      "lines": 215,
+      "routes": [
+        "/advanced-configuration"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/backend/ag-ui": {
+      "file": "angular__backend__ag-ui.md",
+      "sha256": "829b0c37ea660936db67e9d559b42438ec29131abc2a33536b99ab0b6ed325a8",
+      "bytes": 4708,
+      "lines": 132,
+      "routes": [
+        "/backend/ag-ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/backend/agent-runner": {
+      "file": "angular__backend__agent-runner.md",
+      "sha256": "3df31dde457f907223435a159c0ad70bd8fc20d3d5130769c309470152890da9",
+      "bytes": 13586,
+      "lines": 271,
+      "routes": [
+        "/backend/agent-runner"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/backend/copilot-runtime": {
+      "file": "angular__backend__copilot-runtime.md",
+      "sha256": "64039654d80b0b97d23cc6e451fd6d5f5df3bc0d8f886f2f504d55279da53f9d",
+      "bytes": 16984,
+      "lines": 352,
+      "routes": [
+        "/backend/copilot-runtime"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/backend/custom-ag-ui-agent": {
+      "file": "angular__backend__custom-ag-ui-agent.md",
+      "sha256": "0af591db5c58363c354882c30467ab006c29431bb2d11376eee6a0bb7daff2bb",
+      "bytes": 7957,
+      "lines": 212,
+      "routes": [
+        "/backend/custom-ag-ui-agent"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/backend/custom-agent": {
+      "file": "angular__backend__custom-agent.md",
+      "sha256": "3b45d16306e5942c4cdc50b943ce460341d948686c33d341f69097dd23a33a56",
+      "bytes": 18195,
+      "lines": 567,
+      "routes": [
+        "/backend/custom-agent"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/backend/runtime-endpoints": {
+      "file": "angular__backend__runtime-endpoints.md",
+      "sha256": "9dc03239573cd057174144a120cae7ef36c47410e1c6cce928e518cc0ec35db0",
+      "bytes": 26791,
+      "lines": 614,
+      "routes": [
+        "/backend/runtime-endpoints"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/built-in-agent/multi-agent/subagents": {
+      "file": "angular__built-in-agent__multi-agent__subagents.md",
+      "sha256": "711fba4c20ed19dbe53fadecb016e5d9c6b4f46579d46dbd89c24acdfbfdf454",
+      "bytes": 10240,
+      "lines": 246,
+      "routes": [
+        "/multi-agent/subagents"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/custom-look-and-feel/css": {
+      "file": "angular__custom-look-and-feel__css.md",
+      "sha256": "b96d90fbb0c5a4e7e9b4611e1a001630bfe174ec48f28e9b1277da1efe53b829",
+      "bytes": 883,
+      "lines": 32,
+      "routes": [
+        "/custom-look-and-feel/css"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/custom-look-and-feel/headless-ui": {
+      "file": "angular__custom-look-and-feel__headless-ui.md",
+      "sha256": "e33a37e7cd7d5ec503227718e4ce8a933854a5a2c9a19526ecd8af3a746d8d4f",
+      "bytes": 2276,
+      "lines": 81,
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/custom-look-and-feel/slots": {
+      "file": "angular__custom-look-and-feel__slots.md",
+      "sha256": "73c10fa3ca3fbf2515ede0648b082ef59c7fc44cdf0c3d8956f4cfd6299622dd",
+      "bytes": 2195,
+      "lines": 68,
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:10 GMT"
+    },
+    "/angular/frontend-tools": {
+      "file": "angular__frontend-tools.md",
+      "sha256": "5d795a75ac7b7e398c4b8ffaf4660e00d721d9ff3fb3f3ffdac32d97d1f73d0e",
+      "bytes": 1848,
+      "lines": 48,
+      "routes": [
+        "/frontend-tools"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/generative-ui/tool-based": {
+      "file": "angular__generative-ui__tool-based.md",
+      "sha256": "e6c440ea17f18773424b4f33a88f75a58fb720898cadcd149dbac81494e3b607",
+      "bytes": 2267,
+      "lines": 65,
+      "routes": [
+        "/generative-ui/tool-based"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/generative-ui/tool-rendering": {
+      "file": "angular__generative-ui__tool-rendering.md",
+      "sha256": "5c7379ac5830472cb409a3f8ded620d69706bc7751261b0a569f732e584633af",
+      "bytes": 2123,
+      "lines": 75,
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/headless-threads": {
+      "file": "angular__headless-threads.md",
+      "sha256": "bd09625ee11e760d3d6c7104389ab1f5901ba13aaedc17eb1dc272e16391d6ad",
+      "bytes": 1965,
+      "lines": 67,
+      "routes": [
+        "/headless-threads"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/human-in-the-loop": {
+      "file": "angular__human-in-the-loop.md",
+      "sha256": "3f5351ea2307dc29bae7399969dcdfccd16302a84561734f22036db1b69a6de6",
+      "bytes": 3555,
+      "lines": 107,
+      "routes": [
+        "/human-in-the-loop"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/human-in-the-loop/headless": {
+      "file": "angular__human-in-the-loop__headless.md",
+      "sha256": "489a2f99454771a98fe28934d4c3b608a1c3cdf7b2d4c921336991fb8f4b6ae1",
+      "bytes": 1901,
+      "lines": 50,
+      "routes": [
+        "/human-in-the-loop/headless"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/human-in-the-loop/useInterrupt": {
+      "file": "angular__human-in-the-loop__useInterrupt.md",
+      "sha256": "77548f9c0370dadff2e7cc0466ea3b04d526af60aa47bdfa3832840190580e83",
+      "bytes": 3090,
+      "lines": 89,
+      "routes": [
+        "/human-in-the-loop/use-interrupt"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/mcp-servers": {
+      "file": "angular__mcp-servers.md",
+      "sha256": "3e193bbbbfac3e655ebe2983d39c66b48e85e871d337df74edac02f67dc4f987",
+      "bytes": 8269,
+      "lines": 241,
+      "routes": [
+        "/mcp-servers"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/model-selection": {
+      "file": "angular__model-selection.md",
+      "sha256": "d4ab36ca2037c0c30c66b8f74197c5a3e03770045072f31726ba5fabc4f4f9da",
+      "bytes": 9770,
+      "lines": 277,
+      "routes": [
+        "/model-selection"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/prebuilt-components": {
+      "file": "angular__prebuilt-components.md",
+      "sha256": "8991cdf4ac22307acc49beebb72ade13fffe27eff9a89d3adcbba8fe33aed559",
+      "bytes": 3346,
+      "lines": 106,
+      "routes": [
+        "/prebuilt-components"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/prebuilt-components/copilot-threads-drawer": {
+      "file": "angular__prebuilt-components__copilot-threads-drawer.md",
+      "sha256": "b26b35e02bccdc9608045a68d2f1ce49c8c76677ecbfa2bf30db229a8b3371cd",
+      "bytes": 1096,
+      "lines": 34,
+      "routes": [
+        "/threads-drawer"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/server-tools": {
+      "file": "angular__server-tools.md",
+      "sha256": "969a7c9fc286099c9e6d6dd5d9e53d6443ef3d77a770be7d0f30f590d9cdc176",
+      "bytes": 7759,
+      "lines": 202,
+      "routes": [
+        "/server-tools"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/shared-state": {
+      "file": "angular__shared-state.md",
+      "sha256": "72946f5d68e60f805927815aedc9e1818190a6581fab7cf1b60c1191c6f440f7",
+      "bytes": 3010,
+      "lines": 92,
+      "routes": [
+        "/shared-state"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/angular/shared-state/agent-readonly": {
+      "file": "angular__shared-state__agent-readonly.md",
+      "sha256": "d9d1fcc000acd579bb53d0cfefb0f69ceaf0d0dd4311140b738e723a0ab7d0ec",
+      "bytes": 2641,
+      "lines": 81,
+      "routes": [
+        "/shared-state/agent-readonly"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/human-in-the-loop/governed-actions": {
+      "file": "human-in-the-loop__governed-actions.md",
+      "sha256": "d27cb6dc38ae46536ad7e2fce0e6ec314e4010424265b8a421372474d23c790d",
+      "bytes": 8807,
+      "lines": 288,
+      "routes": [
+        "/human-in-the-loop/governed-actions"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    },
+    "/shared-state/rendering-in-app": {
+      "file": "shared-state__rendering-in-app.md",
+      "sha256": "4d01c5b743fb8fc3cbf799db1e278c81d2b47ad4a38e1ece58efff7186d498e7",
+      "bytes": 5131,
+      "lines": 147,
+      "routes": [
+        "/shared-state/rendering-in-app"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Thu, 19 Nov 2026 18:34:11 GMT"
+    }
+  },
+  "sitemap": {
+    "fetchedAt": "2026-11-19T18:34:09.650Z",
+    "urlsUnderRoot": 23,
+    "knownUnmapped": [
+      "https://docs.copilotkit.ai/angular/auth",
+      "https://docs.copilotkit.ai/angular/generative-ui",
+      "https://docs.copilotkit.ai/angular/generative-ui/a2ui",
+      "https://docs.copilotkit.ai/angular/generative-ui/mcp-apps",
+      "https://docs.copilotkit.ai/angular/generative-ui/open-generative-ui",
+      "https://docs.copilotkit.ai/angular/inspector",
+      "https://docs.copilotkit.ai/angular/multimodal-attachments",
+      "https://docs.copilotkit.ai/angular/troubleshooting",
+      "https://docs.copilotkit.ai/angular/voice"
+    ]
+  }
+}

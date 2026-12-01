@@ -1,0 +1,416 @@
+{
+  "ranAt": "2026-11-19T11:07:58.124Z",
+  "baseline": true,
+  "docsRoot": "https://docs.copilotkit.ai/angular",
+  "pages": [
+    {
+      "docPath": "/angular",
+      "url": "https://docs.copilotkit.ai/angular.md",
+      "routes": [
+        "/",
+        "/quickstart",
+        "/doc-sync"
+      ],
+      "title": "Introduction",
+      "sha256": "a45ecee8dd7703a65a2c77d4023b16688da69c65bf736e782500c9675164bdae",
+      "bytes": 8882,
+      "lines": 213,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/advanced-configuration",
+      "url": "https://docs.copilotkit.ai/angular/advanced-configuration.md",
+      "routes": [
+        "/advanced-configuration"
+      ],
+      "title": "Advanced Configuration",
+      "sha256": "8512f80ac7394035d942652d34d326466a334ab0d76061b528f502e6e0ecd8ac",
+      "bytes": 10456,
+      "lines": 215,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/backend/ag-ui",
+      "url": "https://docs.copilotkit.ai/angular/backend/ag-ui.md",
+      "routes": [
+        "/backend/ag-ui"
+      ],
+      "title": "Connect AG-UI agents",
+      "sha256": "829b0c37ea660936db67e9d559b42438ec29131abc2a33536b99ab0b6ed325a8",
+      "bytes": 4708,
+      "lines": 132,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/backend/agent-runner",
+      "url": "https://docs.copilotkit.ai/angular/backend/agent-runner.md",
+      "routes": [
+        "/backend/agent-runner"
+      ],
+      "title": "AgentRunner and persistence",
+      "sha256": "3df31dde457f907223435a159c0ad70bd8fc20d3d5130769c309470152890da9",
+      "bytes": 13586,
+      "lines": 271,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/backend/copilot-runtime",
+      "url": "https://docs.copilotkit.ai/angular/backend/copilot-runtime.md",
+      "routes": [
+        "/backend/copilot-runtime"
+      ],
+      "title": "Copilot Runtime",
+      "sha256": "64039654d80b0b97d23cc6e451fd6d5f5df3bc0d8f886f2f504d55279da53f9d",
+      "bytes": 16984,
+      "lines": 352,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/backend/custom-ag-ui-agent",
+      "url": "https://docs.copilotkit.ai/angular/backend/custom-ag-ui-agent.md",
+      "routes": [
+        "/backend/custom-ag-ui-agent"
+      ],
+      "title": "Write your own AG-UI agent",
+      "sha256": "0af591db5c58363c354882c30467ab006c29431bb2d11376eee6a0bb7daff2bb",
+      "bytes": 7957,
+      "lines": 212,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/backend/custom-agent",
+      "url": "https://docs.copilotkit.ai/angular/backend/custom-agent.md",
+      "routes": [
+        "/backend/custom-agent"
+      ],
+      "title": "Use any model router",
+      "sha256": "3b45d16306e5942c4cdc50b943ce460341d948686c33d341f69097dd23a33a56",
+      "bytes": 18195,
+      "lines": 567,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/backend/runtime-endpoints",
+      "url": "https://docs.copilotkit.ai/angular/backend/runtime-endpoints.md",
+      "routes": [
+        "/backend/runtime-endpoints"
+      ],
+      "title": "Runtime HTTP endpoints",
+      "sha256": "9dc03239573cd057174144a120cae7ef36c47410e1c6cce928e518cc0ec35db0",
+      "bytes": 26791,
+      "lines": 614,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/custom-look-and-feel/css",
+      "url": "https://docs.copilotkit.ai/angular/custom-look-and-feel/css.md",
+      "routes": [
+        "/custom-look-and-feel/css"
+      ],
+      "title": "CSS Customization",
+      "sha256": "b96d90fbb0c5a4e7e9b4611e1a001630bfe174ec48f28e9b1277da1efe53b829",
+      "bytes": 883,
+      "lines": 32,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/custom-look-and-feel/headless-ui",
+      "url": "https://docs.copilotkit.ai/angular/custom-look-and-feel/headless-ui.md",
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "title": "Headless UI",
+      "sha256": "e33a37e7cd7d5ec503227718e4ce8a933854a5a2c9a19526ecd8af3a746d8d4f",
+      "bytes": 2276,
+      "lines": 81,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/custom-look-and-feel/slots",
+      "url": "https://docs.copilotkit.ai/angular/custom-look-and-feel/slots.md",
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "title": "Slots (Subcomponents)",
+      "sha256": "73c10fa3ca3fbf2515ede0648b082ef59c7fc44cdf0c3d8956f4cfd6299622dd",
+      "bytes": 2195,
+      "lines": 68,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/frontend-tools",
+      "url": "https://docs.copilotkit.ai/angular/frontend-tools.md",
+      "routes": [
+        "/frontend-tools"
+      ],
+      "title": "Frontend Tools",
+      "sha256": "5d795a75ac7b7e398c4b8ffaf4660e00d721d9ff3fb3f3ffdac32d97d1f73d0e",
+      "bytes": 1848,
+      "lines": 48,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/generative-ui/tool-based",
+      "url": "https://docs.copilotkit.ai/angular/generative-ui/tool-based.md",
+      "routes": [
+        "/generative-ui/tool-based"
+      ],
+      "title": "Components as Tools",
+      "sha256": "e6c440ea17f18773424b4f33a88f75a58fb720898cadcd149dbac81494e3b607",
+      "bytes": 2267,
+      "lines": 65,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/generative-ui/tool-rendering",
+      "url": "https://docs.copilotkit.ai/angular/generative-ui/tool-rendering.md",
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "title": "Tool Call Rendering",
+      "sha256": "5c7379ac5830472cb409a3f8ded620d69706bc7751261b0a569f732e584633af",
+      "bytes": 2123,
+      "lines": 75,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/headless-threads",
+      "url": "https://docs.copilotkit.ai/angular/headless-threads.md",
+      "routes": [
+        "/headless-threads"
+      ],
+      "title": "Headless Threads",
+      "sha256": "bd09625ee11e760d3d6c7104389ab1f5901ba13aaedc17eb1dc272e16391d6ad",
+      "bytes": 1965,
+      "lines": 67,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/human-in-the-loop",
+      "url": "https://docs.copilotkit.ai/angular/human-in-the-loop.md",
+      "routes": [
+        "/human-in-the-loop"
+      ],
+      "title": "HITL Overview",
+      "sha256": "3f5351ea2307dc29bae7399969dcdfccd16302a84561734f22036db1b69a6de6",
+      "bytes": 3555,
+      "lines": 107,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/human-in-the-loop/headless",
+      "url": "https://docs.copilotkit.ai/angular/human-in-the-loop/headless.md",
+      "routes": [
+        "/human-in-the-loop/headless"
+      ],
+      "title": "Headless Interrupts",
+      "sha256": "489a2f99454771a98fe28934d4c3b608a1c3cdf7b2d4c921336991fb8f4b6ae1",
+      "bytes": 1901,
+      "lines": 50,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/human-in-the-loop/useInterrupt",
+      "url": "https://docs.copilotkit.ai/angular/human-in-the-loop/useInterrupt.md",
+      "routes": [
+        "/human-in-the-loop/use-interrupt"
+      ],
+      "title": "Pausing the Agent for Input",
+      "sha256": "77548f9c0370dadff2e7cc0466ea3b04d526af60aa47bdfa3832840190580e83",
+      "bytes": 3090,
+      "lines": 89,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/mcp-servers",
+      "url": "https://docs.copilotkit.ai/angular/mcp-servers.md",
+      "routes": [
+        "/mcp-servers"
+      ],
+      "title": "MCP Servers",
+      "sha256": "3e193bbbbfac3e655ebe2983d39c66b48e85e871d337df74edac02f67dc4f987",
+      "bytes": 8269,
+      "lines": 241,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/model-selection",
+      "url": "https://docs.copilotkit.ai/angular/model-selection.md",
+      "routes": [
+        "/model-selection"
+      ],
+      "title": "Model Selection",
+      "sha256": "d4ab36ca2037c0c30c66b8f74197c5a3e03770045072f31726ba5fabc4f4f9da",
+      "bytes": 9770,
+      "lines": 277,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/multi-agent/subagents",
+      "url": "https://docs.copilotkit.ai/angular/multi-agent/subagents.md",
+      "routes": [
+        "/multi-agent/subagents"
+      ],
+      "title": "Sub-agents",
+      "sha256": "49d856f3c71d5570686a6953e3ca3c90d47373ec23c836c82a984d1089361d45",
+      "bytes": 4570,
+      "lines": 111,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/prebuilt-components",
+      "url": "https://docs.copilotkit.ai/angular/prebuilt-components.md",
+      "routes": [
+        "/prebuilt-components"
+      ],
+      "title": "Prebuilt Components",
+      "sha256": "8991cdf4ac22307acc49beebb72ade13fffe27eff9a89d3adcbba8fe33aed559",
+      "bytes": 3346,
+      "lines": 106,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/prebuilt-components/copilot-threads-drawer",
+      "url": "https://docs.copilotkit.ai/angular/prebuilt-components/copilot-threads-drawer.md",
+      "routes": [
+        "/threads-drawer"
+      ],
+      "title": "Threads Drawer",
+      "sha256": "b26b35e02bccdc9608045a68d2f1ce49c8c76677ecbfa2bf30db229a8b3371cd",
+      "bytes": 1096,
+      "lines": 34,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/server-tools",
+      "url": "https://docs.copilotkit.ai/angular/server-tools.md",
+      "routes": [
+        "/server-tools"
+      ],
+      "title": "Server Tools",
+      "sha256": "969a7c9fc286099c9e6d6dd5d9e53d6443ef3d77a770be7d0f30f590d9cdc176",
+      "bytes": 7759,
+      "lines": 202,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/shared-state",
+      "url": "https://docs.copilotkit.ai/angular/shared-state.md",
+      "routes": [
+        "/shared-state"
+      ],
+      "title": "Shared State",
+      "sha256": "72946f5d68e60f805927815aedc9e1818190a6581fab7cf1b60c1191c6f440f7",
+      "bytes": 3010,
+      "lines": 92,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/angular/shared-state/agent-readonly",
+      "url": "https://docs.copilotkit.ai/angular/shared-state/agent-readonly.md",
+      "routes": [
+        "/shared-state/agent-readonly"
+      ],
+      "title": "Agent Read-Only Context",
+      "sha256": "d9d1fcc000acd579bb53d0cfefb0f69ceaf0d0dd4311140b738e723a0ab7d0ec",
+      "bytes": 2641,
+      "lines": 81,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/human-in-the-loop/governed-actions",
+      "url": "https://docs.copilotkit.ai/human-in-the-loop/governed-actions.md",
+      "routes": [
+        "/human-in-the-loop/governed-actions"
+      ],
+      "title": "Governed Action Approval UI",
+      "sha256": "d27cb6dc38ae46536ad7e2fce0e6ec314e4010424265b8a421372474d23c790d",
+      "bytes": 8807,
+      "lines": 288,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/shared-state/rendering-in-app",
+      "url": "https://docs.copilotkit.ai/shared-state/rendering-in-app.md",
+      "routes": [
+        "/shared-state/rendering-in-app"
+      ],
+      "title": "Render agent state in your app",
+      "sha256": "4d01c5b743fb8fc3cbf799db1e278c81d2b47ad4a38e1ece58efff7186d498e7",
+      "bytes": 5131,
+      "lines": 147,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    }
+  ],
+  "sitemap": {
+    "newUnmapped": [],
+    "confirmedRemoved": [],
+    "urlsUnderRoot": 23
+  },
+  "counts": {
+    "unchanged": 0,
+    "changed": 0,
+    "new": 28,
+    "missing": 0,
+    "unstable": 0,
+    "error": 0
+  },
+  "highest": "none",
+  "durationMs": 3006
+}

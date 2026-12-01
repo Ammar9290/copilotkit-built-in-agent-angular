@@ -1,0 +1,27 @@
+# Findings: CopilotKit docs, Built-in Agent + Angular
+
+Open doc defects for https://docs.copilotkit.ai/angular/ (Angular selected, no agent backend, so the agent is CopilotKit's `BuiltInAgent`), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
+
+Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.89.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.5, `@angular/core` 22.1.1 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node 24.19.0, npm · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+
+## Dev blockers (seen with `ng serve` and normal use of the page)
+
+### [Render agent state in your app](https://docs.copilotkit.ai/shared-state/rendering-in-app)
+**#1 The Angular sidebar links a React-only page.**
+- **Doc:** Shared State → "Render agent state in your app" has no Angular variant; it opens the framework-neutral page, whose frontend code is React (`useAgent`).
+- **Result:** nothing an Angular reader can run. Harness note: "No Angular variant of this page exists. The doc sidebar links the framework-neutral page, whose frontend code is React (useAgent / useInterrupt / useHumanInTheLoop). Quoted, not mounted."
+
+### [Pausing the Agent for Input](https://docs.copilotkit.ai/angular/human-in-the-loop/useInterrupt) · [Headless Interrupts](https://docs.copilotkit.ai/angular/human-in-the-loop/headless)
+**#2 No documented BuiltInAgent setup emits an interrupt, so both interrupt UIs stay idle.**
+- **Doc:** a typed `injectInterrupt` controller (useInterrupt) and `store().interruptController` on `injectAgentStore("ticketing")` (headless) that resolve or cancel a pending backend interrupt.
+- **Result:** both mount and listen, but no interrupt ever arrives. Harness note: "Mounted and listening, but it stays idle: nothing on the Angular or Built-in Agent pages makes a BuiltInAgent emit an AG-UI interrupt."
+
+### [Governed Action Approval UI](https://docs.copilotkit.ai/human-in-the-loop/governed-actions)
+**#3 The Angular sidebar links a React-only page whose backend is LangGraph Python.**
+- **Result:** nothing to run with Angular + Built-in Agent. Harness note: "No Angular variant of this page exists… Quoted, not mounted. The backend half is a LangGraph Python tool, not a BuiltInAgent."
+
+### [MCP Servers](https://docs.copilotkit.ai/angular/mcp-servers)
+**#4 Runs stop at the MCP tool call and never answer.**
+- **Doc:** `new BuiltInAgent({ ..., mcpServers: [...] })` snippets (SSE, Streamable HTTP, user-managed clients, tool caching); none sets `maxSteps`.
+- **Result:** the agent calls the MCP tool and the run ends with no reply. Harness note: "No snippet sets maxSteps, so each run stops at the MCP tool call without an answer. Dynamic authentication and Combining with mcpServers use undefined identifiers and are not mounted."
+- HARNESS: the doc's placeholder MCP hosts are replaced by the local `mcp-server/` (:8460).
