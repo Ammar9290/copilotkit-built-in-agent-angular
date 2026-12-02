@@ -67,6 +67,20 @@ app.post('/api/doc-sync/run', async (_req, res) => {
   }
 });
 
+// ADDED: HARNESS stand-in for `/api/weather?city=`, which the Tool Call Rendering page's
+// getWeather handler fetches but the doc never defines (FINDINGS.md, minor notes). Plain text,
+// fixed sample data per city, so the weather card shows a real tool result.
+app.get('/api/weather', (req, res) => {
+  const city = String(req.query['city'] ?? '').trim() || 'Unknown city';
+  let h = 0;
+  for (const ch of city.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const conditions = ['Sunny', 'Partly cloudy', 'Cloudy', 'Light rain', 'Windy'];
+  const temp = 8 + (h % 20);
+  res
+    .type('text/plain')
+    .send(`${city}: ${conditions[h % conditions.length]}, ${temp}°C, humidity ${40 + (h % 45)}%`);
+});
+
 /**
  * Serve static files from /browser
  */
