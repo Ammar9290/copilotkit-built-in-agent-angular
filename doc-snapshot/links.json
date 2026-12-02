@@ -1,0 +1,111 @@
+{
+ "root": "angular",
+ "savedAt": "2026-12-02",
+ "pages": {
+  "/angular/webmcp": [
+   "/angular/frontend-tools"
+  ],
+  "/angular/generative-ui": [
+   "/angular/generative-ui/a2ui",
+   "/angular/generative-ui/mcp-apps",
+   "/angular/generative-ui/open-generative-ui",
+   "/angular/generative-ui/tool-based",
+   "/angular/generative-ui/tool-rendering"
+  ],
+  "/angular/frontend-tools": [
+   "/angular/generative-ui/tool-rendering"
+  ],
+  "/angular": [
+   "/angular/backend/copilot-runtime",
+   "/angular/inspector",
+   "/angular/intelligence/overview",
+   "/angular/model-selection",
+   "/angular/prebuilt-components"
+  ],
+  "/angular/multi-agent/subagents": [
+   "/angular/shared-state",
+   "/angular/shared-state/streaming"
+  ],
+  "/angular/build-with-agents": [],
+  "/angular/telemetry": [],
+  "/angular/community-frameworks": [],
+  "/angular/prebuilt-components": [
+   "/angular",
+   "/angular/custom-look-and-feel/css",
+   "/angular/custom-look-and-feel/slots"
+  ],
+  "/angular/custom-look-and-feel/slots": [
+   "/angular/custom-look-and-feel/css",
+   "/angular/prebuilt-components"
+  ],
+  "/angular/custom-look-and-feel/headless-ui": [],
+  "/angular/custom-look-and-feel/css": [
+   "/angular/custom-look-and-feel/slots",
+   "/angular/prebuilt-components"
+  ],
+  "/angular/multimodal-attachments": [
+   "/angular/prebuilt-components",
+   "/angular/voice"
+  ],
+  "/angular/voice": [
+   "/angular/generative-ui/tool-rendering",
+   "/angular/multimodal-attachments",
+   "/angular/prebuilt-components",
+   "/angular/voice"
+  ],
+  "/angular/prebuilt-components/copilot-threads-drawer": [
+   "/angular/headless-threads"
+  ],
+  "/angular/headless-threads": [
+   "/angular/prebuilt-components/copilot-threads-drawer"
+  ],
+  "/angular/shared-state": [
+   "/angular/custom-look-and-feel/headless-ui",
+   "/angular/shared-state/agent-readonly"
+  ],
+  "/angular/shared-state/agent-readonly": [
+   "/angular/shared-state"
+  ],
+  "/angular/generative-ui/tool-rendering": [
+   "/angular/frontend-tools",
+   "/angular/generative-ui"
+  ],
+  "/angular/human-in-the-loop": [
+   "/angular/human-in-the-loop/headless",
+   "/angular/human-in-the-loop/useInterrupt"
+  ],
+  "/angular/generative-ui/tool-based": [
+   "/angular/generative-ui"
+  ],
+  "/angular/human-in-the-loop/useInterrupt": [
+   "/angular/human-in-the-loop",
+   "/angular/human-in-the-loop/headless"
+  ],
+  "/angular/human-in-the-loop/headless": [
+   "/angular/human-in-the-loop",
+   "/angular/human-in-the-loop/useInterrupt"
+  ],
+  "/angular/server-tools": [
+   "/angular/advanced-configuration",
+   "/angular/backend/custom-agent",
+   "/angular/frontend-tools"
+  ],
+  "/angular/mcp-servers": [],
+  "/angular/model-selection": [
+   "/angular/advanced-configuration",
+   "/angular/backend/custom-agent"
+  ],
+  "/angular/advanced-configuration": [
+   "/angular/backend/custom-agent",
+   "/angular/intelligence/learned-skills"
+  ],
+  "/angular/runtime-server-adapter": [
+   "/angular/intelligence/quickstart"
+  ],
+  "/angular/auth": [
+   "/angular/backend/copilot-runtime",
+   "/angular/backend/runtime-endpoints",
+   "/angular/runtime-server-adapter"
+  ]
+ }
+}
