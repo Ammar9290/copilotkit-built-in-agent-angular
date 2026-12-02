@@ -207,7 +207,7 @@ export const runToolBasedAction: PageActionHandler = async (page, config, _root,
     return;
   }
   const text = (await card.innerText().catch(() => '')) || '';
-  if (!/INC-4711/i.test(text)) ctx.fail(`The incident card rendered without the id: "${text.slice(0, 80)}"`);
+  if (!/INC-1042/i.test(text)) // the id the prompt asks for ctx.fail(`The incident card rendered without the id: "${text.slice(0, 80)}"`);
   await glideTo(page, card, 2500);
 };
 

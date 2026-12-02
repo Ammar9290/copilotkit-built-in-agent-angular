@@ -194,7 +194,7 @@ export const PAGES = definePages([
     startLine: 1,
     endLine: 30,
     extraTabs: [{ filePath: 'frontend/src/app/features/shared-state/selection-context.component.ts', startLine: 1, endLine: 22 }],
-    prompt: 'Which account am I looking at, and what plan is it on?',
+    prompt: 'Who am I signed in as, what timezone am I in, and which record is selected?',
     waitAfterPromptMs: 3000,
     timeouts: SLOW,
   },
