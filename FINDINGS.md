@@ -33,6 +33,14 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.89.0 (`@copilotkit/c
 - Cause: `@copilotkit/angular` 0.6.0 pins `@ag-ui/client` 1.0.2, while `@copilotkit/core` latest uses `@ag-ui/client` 1.0.5. Worked on the older lockfile (`@copilotkit/core` 1.85.0), so CI (npm `latest`) breaks where the team doc says ✅.
 - HARNESS: the page runs in its own app (`frontend-headless/`, :4351, unpatched) because the compile error took the whole frontend down.
 
+### [Sub-Agents](https://docs.copilotkit.ai/angular/multi-agent/subagents)
+**#6 No delegation was logged: the supervisor never ran a sub-agent.**
+- **Result:** the CI recording failed on 2026-12-07 (run 47824763855); previously ✅, set ❌ by the owner.
+
+### [Threads Drawer](https://docs.copilotkit.ai/angular/prebuilt-components/copilot-threads-drawer)
+**#7 No assistant reply in the chat (the run did not complete).**
+- **Result:** the CI recording failed on 2026-12-07 (run 47824763855); previously ✅, set ❌ by the owner.
+
 ## Minor notes
 
 - [Tool Call Rendering](https://docs.copilotkit.ai/angular/generative-ui/tool-rendering): the `getWeather` handler fetches `/api/weather?city=`, which the page never defines; the harness adds a plain-text stand-in on the SSR server (`frontend/src/server.ts`, `ADDED:`).
