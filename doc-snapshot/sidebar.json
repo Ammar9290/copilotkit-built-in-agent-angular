@@ -1,6 +1,6 @@
 {
  "root": "angular",
- "savedAt": "2026-12-02",
+ "savedAt": "2026-12-07",
  "pages": [
   {
    "url": "/angular",
@@ -88,16 +88,6 @@
    "group": "Basics > Threads"
   },
   {
-   "url": "/angular/shared-state",
-   "name": "Shared State",
-   "group": "Interactivity > Shared state"
-  },
-  {
-   "url": "/angular/shared-state/agent-readonly",
-   "name": "Agent Read-Only Context",
-   "group": "Interactivity > Shared state"
-  },
-  {
    "url": "/angular/generative-ui/tool-based",
    "name": "Components as Tools",
    "group": "Generative UI > Controlled"
@@ -106,6 +96,16 @@
    "url": "/angular/generative-ui/tool-rendering",
    "name": "Tool Call Rendering",
    "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/angular/shared-state",
+   "name": "Shared State",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/angular/shared-state/agent-readonly",
+   "name": "Agent Read-Only Context",
+   "group": "Interactivity > Shared state"
   },
   {
    "url": "/angular/human-in-the-loop",
