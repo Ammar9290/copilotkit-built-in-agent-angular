@@ -19,11 +19,13 @@
     "@copilotkit/runtime": "^1.91.0",
     "@tanstack/ai": "^1.11.0",
     "@tanstack/ai-openai": "^1.2.1",
+    "@valibot/to-json-schema": "^1.8.1",
     "chart.js": "^4.6.3",
     "lucide": "^1.89.0",
     "maplibre-gl": "^6.21.0",
     "rxjs": "~7.8.2",
-    "tslib": "^2.9.1"
+    "tslib": "^2.9.1",
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@angular/build": "^22.3.0",

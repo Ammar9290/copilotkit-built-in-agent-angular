@@ -205,6 +205,86 @@ export const NAV: NavGroup[] = [
         statusNote:
           'The page’s server.ts does not start with npx tsx in an Angular app (@tanstack/ai is ESM only); run as ESM, every run fails with “chat() needs a threadId” (FINDINGS.md #8). provideGenerativeUI must be in the root providers, so the page runs as its own Angular app in frontend-genui/ (ng serve :4352, runtime :8461); the demo link forwards there.',
       },
+      {
+        // ADDED 2026-12-08 (owner's request): React-sidebar sub-page, Angular tab.
+        path: '/generative-ui/components/surfaces',
+        hasDemo: true,
+        title: 'Surfaces',
+        docPath: '/generative-ui/components/surfaces',
+        summary: 'Page targets (<copilot-generative-ui-surface>) next to the chat: featured row with fallback, one target per product, a target with no auto-scroll; errorFallback + onError.',
+        status: 'working',
+        statusNote: 'Runs in frontend-genui/ (ng serve :4352) as its own root app, on the harness runtime :8462 (the page publishes no server); the demo link forwards there.',
+      },
+      {
+        // ADDED 2026-12-08 (owner's request): React-sidebar sub-page, Angular tab.
+        path: '/generative-ui/components/catalogs',
+        hasDemo: true,
+        title: 'Catalogs',
+        docPath: '/generative-ui/components/catalogs',
+        summary: 'createGenerativeUI catalogs: shopUI, extends, zod vs Valibot, exportA2UICatalog with parameterOrder and functions.',
+        status: 'working',
+        statusNote: 'Runs in frontend-genui/ (ng serve :4352) as its own root app, on the harness runtime :8462 (the page publishes no server); the demo link forwards there.',
+      },
+      {
+        // ADDED 2026-12-08 (owner's request): React-sidebar sub-page, Angular tab.
+        path: '/generative-ui/components/standard-catalog',
+        hasDemo: true,
+        title: 'Standard catalog',
+        docPath: '/generative-ui/components/standard-catalog',
+        summary: 'standardUI as it is, with extends, omit and overrides.',
+        status: 'working',
+        statusNote: 'Runs in frontend-genui/ (ng serve :4352) as its own root app, on the harness runtime :8462 (the page publishes no server); the demo link forwards there.',
+      },
+      {
+        // ADDED 2026-12-08 (owner's request): React-sidebar sub-page, Angular tab.
+        path: '/generative-ui/components/state-and-actions',
+        hasDemo: true,
+        title: 'State and actions',
+        docPath: '/generative-ui/components/state-and-actions',
+        summary: 'App state (bind + connectGenerativeUIState), functions (registerGenerativeUIFunction), an event sent to the agent, a writable model() input.',
+        status: 'working',
+        statusNote: 'Runs in frontend-genui/ (ng serve :4352) as its own root app, on the harness runtime :8462 (the page publishes no server); the demo link forwards there.',
+      },
+      {
+        // ADDED 2026-12-08 (owner's request): React-sidebar sub-page, Angular tab.
+        path: '/generative-ui/components/theming',
+        hasDemo: true,
+        title: 'Theming',
+        docPath: '/generative-ui/components/theming',
+        summary: 'The theme option, a GenerativeUITheme file, dark-mode colors, mapStyle and CSS variables.',
+        status: 'working',
+        statusNote: 'Runs in frontend-genui/ (ng serve :4352) as its own root app, on the harness runtime :8462 (the page publishes no server); the demo link forwards there.',
+      },
+      {
+        // ADDED 2026-12-08 (owner's request): React-sidebar sub-page, Angular tab.
+        path: '/generative-ui/components/transports',
+        hasDemo: true,
+        title: 'Transports',
+        docPath: '/generative-ui/components/transports',
+        summary: 'Tool and markdown transports, agentIds, and a runtime with generativeUI: true.',
+        status: 'working',
+        statusNote: 'Runs in frontend-genui/ (ng serve :4352) as its own root app, on the harness runtime :8462 (the page publishes no server); the demo link forwards there.',
+      },
+      {
+        // ADDED 2026-12-08 (owner's request): React-sidebar sub-page, Angular tab.
+        path: '/generative-ui/components/markdown-mode',
+        hasDemo: true,
+        title: 'Markdown mode',
+        docPath: '/generative-ui/components/markdown-mode',
+        summary: 'transport: "markdown": a2ui blocks in the reply; a page target; sendContext: false.',
+        status: 'working',
+        statusNote: 'Runs in frontend-genui/ (ng serve :4352) as its own root app, on the harness runtime :8462 (the page publishes no server); the demo link forwards there.',
+      },
+      {
+        // ADDED 2026-12-08 (owner's request): React-sidebar sub-page, Angular tab.
+        path: '/generative-ui/components/from-a2ui',
+        hasDemo: true,
+        title: 'Adopt from A2UI',
+        docPath: '/generative-ui/components/from-a2ui',
+        summary: 'The converted flights catalog (standardUI + Airport + Arrow) given to provideGenerativeUI.',
+        status: 'working',
+        statusNote: 'Runs in frontend-genui/ (ng serve :4352) as its own root app, on the harness runtime :8462 (the page publishes no server); the demo link forwards there.',
+      },
     ],
   },
   {

@@ -346,3 +346,65 @@ export const runSubagentsPageAction: PageActionHandler = async (page, config, _r
   if (got && n < 3) ctx.warn(`Only ${n} delegation(s) logged (expected research, writing, critique).`);
   finish(ctx, got ? undefined : 'No delegation was logged: the supervisor never ran a sub-agent.');
 };
+
+// ---------------------------------------------------------------------------------------------
+// ADDED 2026-12-08: Components and surfaces sub-pages (React sidebar, Angular tab; frontend-genui/).
+// Ported from built-in-agent/react's keyboard-send take: a generative-UI page often answers with a
+// surface only (no assistant text), which the text-based reply check never sees, so a new surface
+// counts as the reply. The page passes only when a new surface shows visible text or sized media.
+// ---------------------------------------------------------------------------------------------
+const SURFACE_SEL = '[data-generative-ui-surface], .a2ui-surface';
+
+/** Surfaces that show something new since `before` (the texts of the surfaces at send time): a new
+ * surface, or a page target whose text changed (its fallback replaced), with visible text or sized media. */
+async function surfacesShown(page: Page, before: string[]): Promise<{ added: number; shown: number }> {
+  return page
+    .evaluate(({ sel, prev }) => {
+      const all = Array.from(document.querySelectorAll(sel)) as HTMLElement[];
+      const fresh = all.filter((el, i) => i >= prev.length || (el.innerText || '').trim() !== prev[i]);
+      const shown = fresh.filter((el) => {
+        if ((el.innerText || '').trim()) return true;
+        return Array.from(el.querySelectorAll('svg, canvas, img, button, input, iframe')).some((m) => {
+          const r = m.getBoundingClientRect();
+          return r.width * r.height >= 100;
+        });
+      }).length;
+      return { added: fresh.length, shown };
+    }, { sel: SURFACE_SEL, prev: before })
+    .catch(() => ({ added: 0, shown: 0 }));
+}
+
+export const runGenuiSurfaceAction: PageActionHandler = async (page, config, _root, ctx) => {
+  const { waitForUiOrRunEnd } = await import('../core/run-watch');
+  const { checkpoint } = await import('../core/timeline');
+  await page.locator('copilot-chat textarea').first().waitFor({ state: 'visible', timeout: 60000 });
+  await sleep(1500);
+  const surfacesBefore = await page
+    .evaluate((sel) => Array.from(document.querySelectorAll(sel)).map((el) => ((el as HTMLElement).innerText || '').trim()), SURFACE_SEL)
+    .catch(() => [] as string[]);
+  const sentAt = Date.now();
+  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  await Promise.race([
+    settle(page, msgCount, ctx),
+    waitForUiOrRunEnd(
+      page,
+      page.waitForFunction(
+        ({ sel, prev }) =>
+          Array.from(document.querySelectorAll(sel)).some(
+            (el, i) => i >= prev.length || ((el as HTMLElement).innerText || '').trim() !== prev[i],
+          ),
+        { sel: SURFACE_SEL, prev: surfacesBefore },
+        { timeout: 180000, polling: 500 },
+      ),
+      { timeoutMs: 180000, sinceT: sentAt },
+    ),
+  ]).catch(() => undefined);
+  // The reply text can finish before the surface paints: give it up to 30 s, as a person would wait.
+  for (let i = 0; i < 30 && (await surfacesShown(page, surfacesBefore)).shown === 0; i++) await sleep(1000);
+  const s = await surfacesShown(page, surfacesBefore);
+  void checkpoint('genui', 'generative-UI surface rendered with visible content', async () =>
+    s.added > 0 && s.shown > 0 ? `${s.added} new or changed surface(s), ${s.shown} with visible content` : null,
+  );
+  await sleep(3000);
+  finish(ctx, s.shown > 0 ? undefined : `No generative-UI surface rendered (reply: "${(await lastReply(page)).slice(0, 160)}").`);
+};

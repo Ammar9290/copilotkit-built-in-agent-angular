@@ -1,0 +1,4 @@
+/* Surfaces › Scroll to the surface: room above a surface under a sticky header. Verbatim. */
+[data-generative-ui-surface] {
+  scroll-margin-top: 6rem;
+}

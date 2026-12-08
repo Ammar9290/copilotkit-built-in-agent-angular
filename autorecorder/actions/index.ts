@@ -11,6 +11,7 @@ import {
   runAgentReadonlyAction,
   runCssAction,
   runFrontendToolsAction,
+  runGenuiSurfaceAction,
   runHeadlessThreadsAction,
   runHeadlessUiAction,
   runHitlPageAction,
@@ -41,6 +42,15 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'use-interrupt': runInterruptAction,
   'headless-interrupts': runInterruptAction,
   'multi-agent-subagents': runSubagentsPageAction,
+  // ADDED 2026-12-08: Components and surfaces sub-pages answer with a surface (often no text).
+  'generative-ui-components-surfaces': runGenuiSurfaceAction,
+  'generative-ui-components-catalogs': runGenuiSurfaceAction,
+  'generative-ui-components-standard-catalog': runGenuiSurfaceAction,
+  'generative-ui-components-state-and-actions': runGenuiSurfaceAction,
+  'generative-ui-components-theming': runGenuiSurfaceAction,
+  'generative-ui-components-transports': runGenuiSurfaceAction,
+  'generative-ui-components-markdown-mode': runGenuiSurfaceAction,
+  'generative-ui-components-from-a2ui': runGenuiSurfaceAction,
 };
 
 // server-tools / model-selection / advanced-configuration: app-agent-picker-chat preselects its first

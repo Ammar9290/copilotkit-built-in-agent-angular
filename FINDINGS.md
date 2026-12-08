@@ -50,5 +50,10 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/c
 
 ## Minor notes
 
+- [Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces) (Angular tab): `FeaturedProducts` and `ProductPage` use `Product`, which is never defined or imported (`ng serve`: TS2304), and the page never shows `ProductRow` (`./product-row.component`), `./shop-ui` (it is the Catalogs page's) or the `MyFallback` of its error config (ADDED in `frontend-genui/src/app/surfaces/`, stand-ins in `src/subpages/stand-ins.ts`).
+- [Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs) (Angular tab): "Combine catalogs" uses `cartUI`, `Hero` and `z`, never defined or imported; "Export the catalog" writes with Node's `fs` from the same module as the catalog, which a browser app cannot run (the harness shows the JSON instead).
+- [State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions) (Angular tab): `CartState` / `CartActions` are written `@Component({ /* ... */ })`, which does not compile until a selector and template are filled in; `CartStore` (`./cart.store`) and the bound `ProductCard` are never shown; the `shop-ui.ts` snippets have no imports.
+- [Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui) (Angular tab): the "After" catalog uses `z`, `Airport` and `Arrow` without importing or defining them (`ng serve`: TS2304); with the import and two small components ADDED it works (local probes 3/3).
+
 - [Components and surfaces](https://docs.copilotkit.ai/generative-ui/components) (#8): the optional `npm install chart.js maplibre-gl lucide` installs lucide 1.x, but `@copilotkit/angular` 0.7.0 wants the peer `lucide@^0.525.0`; every later `npm install` / `npm ci` stops on ERESOLVE (harness: `frontend-genui/.npmrc` legacy-peer-deps).
 - [Tool Call Rendering](https://docs.copilotkit.ai/angular/generative-ui/tool-rendering): the `getWeather` handler fetches `/api/weather?city=`, which the page never defines; the harness adds a plain-text stand-in on the SSR server (`frontend/src/server.ts`, `ADDED:`).

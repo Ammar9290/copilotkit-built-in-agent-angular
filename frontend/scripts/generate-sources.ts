@@ -24,6 +24,9 @@ const TARGETS = [
   '../frontend-genui/server.ts', // ADDED: Components and surfaces (own app)
   '../frontend-genui/src/app', // ADDED
   '../frontend-genui/src/styles.css', // ADDED
+  '../frontend-genui/harness-runtime.ts', // ADDED: Components and surfaces sub-pages' runtime
+  '../frontend-genui/src/subpages', // ADDED: sub-page harness (dispatch, stand-ins)
+  '../frontend-genui/src/main.ts', // ADDED
   'backend',
 ];
 

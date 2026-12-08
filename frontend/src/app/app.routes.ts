@@ -14,6 +14,9 @@ const bia = (name: keyof typeof import('./pages/built-in-agent')): Loader => () 
   import('./pages/built-in-agent').then((m) => m[name]);
 const backend = (name: keyof typeof import('./pages/backend')): Loader => () =>
   import('./pages/backend').then((m) => m[name]);
+// ADDED 2026-12-08: Components and surfaces sub-pages (pages/genui-subpages.ts).
+const genSub = (name: Exclude<keyof typeof import('./pages/genui-subpages'), 'GenuiSubpageView' | 'GenuiSubpageDemo'>): Loader => () =>
+  import('./pages/genui-subpages').then((m) => m[name]);
 const demo = (name: keyof typeof import('./pages/demos')): Loader => () =>
   import('./pages/demos').then((m) => m[name]);
 
@@ -34,6 +37,14 @@ const DOC_ROUTES: Array<[path: string, page: Loader, demo?: Loader]> = [
   ['generative-ui/tool-based', genUi('ToolBasedPage'), demo('ToolBasedDemo')],
   ['generative-ui/tool-rendering', genUi('ToolRenderingPage'), demo('ToolRenderingDemo')],
   ['generative-ui/components', genUi('ComponentsPage'), demo('ComponentsDemo')], // ADDED: React-sidebar page, Angular tab (frontend-genui/)
+  ['generative-ui/components/surfaces', genSub('SurfacesPage'), genSub('SurfacesDemo')], // ADDED: React-sidebar sub-page, Angular tab (frontend-genui/)
+  ['generative-ui/components/catalogs', genSub('CatalogsPage'), genSub('CatalogsDemo')], // ADDED: React-sidebar sub-page, Angular tab (frontend-genui/)
+  ['generative-ui/components/standard-catalog', genSub('StandardCatalogPage'), genSub('StandardCatalogDemo')], // ADDED: React-sidebar sub-page, Angular tab (frontend-genui/)
+  ['generative-ui/components/state-and-actions', genSub('StateAndActionsPage'), genSub('StateAndActionsDemo')], // ADDED: React-sidebar sub-page, Angular tab (frontend-genui/)
+  ['generative-ui/components/theming', genSub('ThemingPage'), genSub('ThemingDemo')], // ADDED: React-sidebar sub-page, Angular tab (frontend-genui/)
+  ['generative-ui/components/transports', genSub('TransportsPage'), genSub('TransportsDemo')], // ADDED: React-sidebar sub-page, Angular tab (frontend-genui/)
+  ['generative-ui/components/markdown-mode', genSub('MarkdownModePage'), genSub('MarkdownModeDemo')], // ADDED: React-sidebar sub-page, Angular tab (frontend-genui/)
+  ['generative-ui/components/from-a2ui', genSub('FromA2uiPage'), genSub('FromA2uiDemo')], // ADDED: React-sidebar sub-page, Angular tab (frontend-genui/)
   ['shared-state', inter('SharedStatePage'), demo('SharedStateDemo')],
   ['shared-state/rendering-in-app', inter('RenderingInAppPage')],
   ['shared-state/agent-readonly', inter('AgentReadonlyPage'), demo('AgentReadonlyDemo')],

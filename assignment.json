@@ -549,6 +549,145 @@
       ],
       "probed": true,
       "links": []
+    },
+    {
+      "id": "generative-ui-components-surfaces",
+      "label": "Surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/surfaces",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/surfaces (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probes 3/3 pass (2026-12-08), in frontend-genui/ (its own root app per sub-page) on the harness runtime :8462 (the Angular quickstart's BuiltInAgent; the page publishes no server).",
+        "Prompt: the React harness prompt (\"show me cheap running shoes\") made the agent ask for product data in 2/2 runs; the probe prompt asks it to make up names, prices and image URLs."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-catalogs",
+      "label": "Catalogs",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/catalogs",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/catalogs (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probes 3/3 pass (2026-12-08), in frontend-genui/ (its own root app per sub-page) on the harness runtime :8462 (the Angular quickstart's BuiltInAgent; the page publishes no server)."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-standard-catalog",
+      "label": "Standard catalog",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/standard-catalog",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/standard-catalog (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probes 3/3 pass (2026-12-08), in frontend-genui/ (its own root app per sub-page) on the harness runtime :8462 (the Angular quickstart's BuiltInAgent; the page publishes no server)."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-state-and-actions",
+      "label": "State and actions",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/state-and-actions",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/state-and-actions (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probes 3/3 pass (2026-12-08), in frontend-genui/ (its own root app per sub-page) on the harness runtime :8462 (the Angular quickstart's BuiltInAgent; the page publishes no server).",
+        "Prompt: one ProductCard (the state catalog has only ProductCard; with the React prompt for two cards the agent used a Column the catalog lacks and the operation was rejected)."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-theming",
+      "label": "Theming",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/theming",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/theming (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probes 3/3 pass (2026-12-08), in frontend-genui/ (its own root app per sub-page) on the harness runtime :8462 (the Angular quickstart's BuiltInAgent; the page publishes no server)."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-transports",
+      "label": "Transports",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/transports",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/transports (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probes 3/3 pass (2026-12-08), in frontend-genui/ (its own root app per sub-page) on the harness runtime :8462 (the Angular quickstart's BuiltInAgent; the page publishes no server).",
+        "Prompt: plan prices given in the prompt (without them the agent asked for the plan details)."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-markdown-mode",
+      "label": "Markdown mode",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/markdown-mode",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/markdown-mode (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probes 3/3 pass (2026-12-08), in frontend-genui/ (its own root app per sub-page) on the harness runtime :8462 (the Angular quickstart's BuiltInAgent; the page publishes no server)."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-from-a2ui",
+      "label": "Adopt from A2UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/from-a2ui",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/from-a2ui (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probes 3/3 pass (2026-12-08), in frontend-genui/ (its own root app per sub-page) on the harness runtime :8462 (the Angular quickstart's BuiltInAgent; the page publishes no server)."
+      ],
+      "probed": true,
+      "links": []
     }
   ]
 }
