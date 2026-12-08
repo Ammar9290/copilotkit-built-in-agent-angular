@@ -1,6 +1,6 @@
 {
  "root": "angular",
- "savedAt": "2026-12-07",
+ "savedAt": "2026-12-08",
  "pages": {
   "/angular/webmcp": [
    "/angular/frontend-tools"
@@ -106,6 +106,7 @@
    "/angular/backend/copilot-runtime",
    "/angular/backend/runtime-endpoints",
    "/angular/runtime-server-adapter"
-  ]
+  ],
+  "/generative-ui/components": []
  }
 }

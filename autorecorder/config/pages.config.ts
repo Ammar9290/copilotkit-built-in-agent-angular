@@ -324,4 +324,27 @@ export const PAGES = definePages([
     waitAfterPromptMs: 3000,
     timeouts: SLOW,
   },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces is in the React sidebar; its Angular tab
+  // runs as its own app in frontend-genui/ (ng serve :4352, runtime :8461). The demo route forwards
+  // there. docStorage opens the doc on the Angular tab (the docs site keeps the chosen tab in
+  // localStorage "frontend_framework").
+  {
+    id: 'generative-ui-components',
+    name: 'Components and surfaces',
+    videoName: 'ComponentsAndSurfaces',
+    docPath: 'https://docs.copilotkit.ai/generative-ui/components',
+    docStorage: { frontend_framework: 'angular' },
+    route: 'generative-ui/components',
+    ideFile: 'frontend-genui/src/app/app.config.ts',
+    startLine: 1,
+    endLine: 19,
+    extraTabs: [
+      { filePath: 'frontend-genui/src/app/app.ts', startLine: 1, endLine: 9 },
+      { filePath: 'frontend-genui/src/styles.css', startLine: 1, endLine: 1 },
+      { filePath: 'frontend-genui/server.ts', startLine: 1, endLine: 38 },
+    ],
+    prompt: 'Compare the Starter, Team, and Enterprise plans in a table',
+    waitAfterPromptMs: 4000,
+    timeouts: SLOW,
+  },
 ]);

@@ -191,6 +191,23 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
+    // ADDED 2026-12-08 (owner's request): the page is in the React sidebar, and its tabs carry Angular code.
+    title: 'Generative UI — Components and surfaces',
+    routes: [
+      {
+        path: '/generative-ui/components',
+        hasDemo: true,
+        title: 'Components and surfaces',
+        docPath: '/generative-ui/components',
+        summary:
+          'The page’s Angular tab: its own Node runtime (BuiltInAgent factory mode, TanStack AI) and an app with provideGenerativeUI({ ui: standardUI }) in the root providers.',
+        status: 'broken',
+        statusNote:
+          'The page’s server.ts does not start with npx tsx in an Angular app (@tanstack/ai is ESM only); run as ESM, every run fails with “chat() needs a threadId” (FINDINGS.md #8). provideGenerativeUI must be in the root providers, so the page runs as its own Angular app in frontend-genui/ (ng serve :4352, runtime :8461); the demo link forwards there.',
+      },
+    ],
+  },
+  {
     title: 'Interactivity — Shared state',
     routes: [
       {

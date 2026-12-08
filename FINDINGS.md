@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/angular/ (Angular selected, no agent backend, so the agent is CopilotKit's `BuiltInAgent`), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.89.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.5, `@angular/core` 22.1.1 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node 24.19.0, npm · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/core` 1.91.0), `@ag-ui/client` 1.0.5, `@angular/core` 22.3.2, `@tanstack/ai` 1.11.0 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node 24.19.0, npm · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
@@ -40,6 +40,13 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.89.0 (`@copilotkit/c
 ### [Threads Drawer](https://docs.copilotkit.ai/angular/prebuilt-components/copilot-threads-drawer)
 **#7 No assistant reply in the chat (the run did not complete).**
 - **Result:** the CI recording failed on 2026-12-07 (run 47824763855); previously ✅, set ❌ by the owner.
+
+### [Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
+**#8 The page's runtime does not start: `npx tsx server.ts` fails in an Angular app, and with that worked around every run fails with "chat() needs a threadId".**
+- **Doc:** Angular tab, step 2: `server.ts` (`chat({ adapter: openaiText("gpt-6-luna"), messages, systemPrompts, tools, abortController })`), "Start it with `npx tsx server.ts`", after `npm install @copilotkit/angular @angular/cdk @copilotkit/runtime @tanstack/ai @tanstack/ai-openai`.
+- **Error:** `Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: No "exports" main defined in node_modules/@tanstack/ai/package.json`: an Angular app's `package.json` has no `"type": "module"`, so tsx loads `server.ts` as CommonJS and `@tanstack/ai` (1.11.0, ESM only) cannot be required. Nothing listens, and the chat's POST to the runtime fails with `net::ERR_CONNECTION_REFUSED` (probe, two runs).
+- **Confirmed by harness:** the same file run as `.mts` (ESM) starts, but every run ends with `Agent execution failed: Error: chat() needs a threadId` (`@tanstack/ai` 1.x requires `threadId`; the page's `chat()` passes none), so no table and no reply. The repo keeps the verbatim `server.ts`.
+- The page is in the React sidebar; its Angular tab runs in its own app (`frontend-genui/`, ng serve :4352, runtime :8461) because `provideGenerativeUI` must be in the root providers.
 
 ## Minor notes
 

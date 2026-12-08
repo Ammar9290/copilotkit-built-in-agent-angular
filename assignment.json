@@ -4,11 +4,11 @@
   "repo": "copilotkit-built-in-agent-angular",
   "docBase": "https://docs.copilotkit.ai/angular/",
   "versions": {
-    "@copilotkit/angular": "0.6.0",
-    "@copilotkit/runtime": "1.89.0",
-    "@copilotkit/core": "1.85.0",
+    "@copilotkit/angular": "0.7.0",
+    "@copilotkit/runtime": "1.91.0",
+    "@copilotkit/core": "1.91.0",
     "@ag-ui/client": "1.0.5",
-    "@angular/core": "22.1.1"
+    "@angular/core": "22.3.2"
   },
   "testedContext": {
     "os": "Microsoft Windows 11 Pro",
@@ -529,6 +529,25 @@
       ],
       "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
       "probed": false,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components",
+      "label": "Components and surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        8
+      ],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components (React sidebar) carries Angular tab code; built from that tab.",
+        "Issue: the page's server.ts does not start with `npx tsx` in an Angular app (ERR_PACKAGE_PATH_NOT_EXPORTED, @tanstack/ai is ESM only); run as ESM, every run fails with \"chat() needs a threadId\". Two probes failed. FINDINGS.md #8."
+      ],
+      "probed": true,
       "links": []
     }
   ]

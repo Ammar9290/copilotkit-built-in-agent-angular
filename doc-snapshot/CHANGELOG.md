@@ -4,6 +4,10 @@ What the CopilotKit docs changed under this repo, written by the sync on
 `/doc-sync`. Only pages that actually moved are recorded — a sync that finds
 everything unchanged writes nothing here at all.
 
+## 2026-12-08 (https://docs.copilotkit.ai/generative-ui/components)
+
+- https://docs.copilotkit.ai/generative-ui/components: NEW new (+793 / -0)
+
 ## 2026-12-07
 
 - https://docs.copilotkit.ai/human-in-the-loop/governed-actions: LOW prose (+1 / -1)

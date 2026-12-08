@@ -455,3 +455,20 @@ export class FrontendToolsDemo {}
   template: `<app-demo-frame backTo="/multi-agent/subagents"><app-subagents-feature /></app-demo-frame>`,
 })
 export class SubagentsDemo {}
+
+// ADDED: the Components and surfaces page (React sidebar, Angular tab) runs as its own app in
+// frontend-genui/ (ng serve :4352): provideGenerativeUI must be in the root providers. This route
+// only forwards there.
+@Component({
+  imports: [DemoFrame],
+  template: `
+    <app-demo-frame backTo="/generative-ui/components">
+      <p class="p-4">This demo runs in <code>frontend-genui/</code> (:4352).</p>
+    </app-demo-frame>
+  `,
+})
+export class ComponentsDemo {
+  constructor() {
+    if (typeof window !== 'undefined') window.location.replace('http://localhost:4352/');
+  }
+}

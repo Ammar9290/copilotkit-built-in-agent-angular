@@ -33,6 +33,7 @@ const DOC_ROUTES: Array<[path: string, page: Loader, demo?: Loader]> = [
   ['frontend-tools', chat('FrontendToolsPage'), demo('FrontendToolsDemo')],
   ['generative-ui/tool-based', genUi('ToolBasedPage'), demo('ToolBasedDemo')],
   ['generative-ui/tool-rendering', genUi('ToolRenderingPage'), demo('ToolRenderingDemo')],
+  ['generative-ui/components', genUi('ComponentsPage'), demo('ComponentsDemo')], // ADDED: React-sidebar page, Angular tab (frontend-genui/)
   ['shared-state', inter('SharedStatePage'), demo('SharedStateDemo')],
   ['shared-state/rendering-in-app', inter('RenderingInAppPage')],
   ['shared-state/agent-readonly', inter('AgentReadonlyPage'), demo('AgentReadonlyDemo')],

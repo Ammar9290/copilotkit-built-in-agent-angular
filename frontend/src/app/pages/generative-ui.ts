@@ -81,3 +81,39 @@ export class ToolBasedPage {}
   `,
 })
 export class ToolRenderingPage {}
+
+// ADDED 2026-12-08 (owner's request): https://docs.copilotkit.ai/generative-ui/components is in the
+// React sidebar and carries an Angular tab. Its code runs as its own app in frontend-genui/, because
+// provideGenerativeUI must be in the root providers and would change every other page here.
+@Component({
+  imports: [RouteHeader, Panel, Callout, TryIt, SourceCode],
+  template: `
+    <app-route-header path="/generative-ui/components" />
+    <div class="space-y-6">
+      <ui-try-it>
+        <p>Open the demo and send <em>Compare the Starter, Team, and Enterprise plans in a table</em></p>
+        <p class="mt-2">
+          <strong>Pass:</strong> a table component renders in the agent's reply, filling in while it
+          streams. <strong>Fail:</strong> a plain text or markdown answer and no component.
+        </p>
+      </ui-try-it>
+
+      <ui-callout title="Where this runs">
+        The page's Angular tab is a whole app: <code>provideGenerativeUI</code> must be in the root
+        providers. It runs alone in <code>frontend-genui/</code> (ng serve :4352) with the page's own
+        <code>server.ts</code> (:8461; doc: 8200). The demo link forwards there.
+      </ui-callout>
+
+      <ui-panel heading="Step 2: the runtime and an agent (server.ts)">
+        <ui-source path="../frontend-genui/server.ts" />
+      </ui-panel>
+
+      <ui-panel heading="Step 3: turn on generative UI">
+        <ui-source path="../frontend-genui/src/app/app.config.ts" />
+        <ui-source path="../frontend-genui/src/styles.css" />
+        <ui-source path="../frontend-genui/src/app/app.ts" />
+      </ui-panel>
+    </div>
+  `,
+})
+export class ComponentsPage {}

@@ -21,6 +21,9 @@ const TARGETS = [
   'src/app/app.config.ts',
   'src/app/features',
   '../frontend-headless/src/app/features', // CHANGED: Headless UI isolated (FINDINGS.md #5)
+  '../frontend-genui/server.ts', // ADDED: Components and surfaces (own app)
+  '../frontend-genui/src/app', // ADDED
+  '../frontend-genui/src/styles.css', // ADDED
   'backend',
 ];
 

@@ -6,6 +6,9 @@
 #   4350 ng serve (doc: 4200; angular.json serve.options.port)
 #   4351 ng serve for frontend-headless/ (Headless UI page only: its verbatim code fails to compile with
 #        today's packages, FINDINGS.md #5, so it runs apart and the other pages still build)
+#   4352 ng serve for frontend-genui/ (Components and surfaces page only: provideGenerativeUI must be in the
+#        root providers, so the page's Angular tab runs as its own app; ADDED 2026-12-08)
+#   8461 the page's own Copilot Runtime (frontend-genui/server.ts; doc: 8200)
 # No agent process: BuiltInAgent runs inside the runtime. Keys: frontend/.env (OPENAI_API_KEY,
 # CPK_INTELLIGENCE_API_KEY); see frontend/example.env. A missing .env starts the servers without keys.
 cd "$(dirname "$0")"
@@ -15,4 +18,6 @@ mkdir -p logs
 (cd frontend && npx tsx --env-file-if-exists=.env server.ts > ../logs/runtime-8450.log 2>&1) &
 (cd frontend && npm start -- --port 4350 > ../logs/angular-4350.log 2>&1) &
 (cd frontend-headless && npm start > ../logs/angular-headless-4351.log 2>&1) &  # HARNESS: isolated Headless UI app
+(cd frontend-genui && npx tsx --env-file-if-exists=../frontend/.env server.ts > ../logs/genui-runtime-8461.log 2>&1) &  # ADDED: Components and surfaces runtime
+(cd frontend-genui && npm start > ../logs/angular-genui-4352.log 2>&1) &  # ADDED: Components and surfaces app
 wait
