@@ -34,6 +34,7 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
   - **8459**: snippet runtime: AgentRunner — MyRunner
   - **8460**: MCP server (mcp-server/server.ts), stand-in for the MCP Servers page's hosts
   - **8461**: Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI
+  - **8462**: Components and surfaces sub-pages runtime (frontend-genui/harness-runtime.ts; the quickstart's BuiltInAgent)
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8450); the browser posts to it across origins.
 - No agent process: BuiltInAgent runs inside the runtime and calls the model (openai:gpt-6-luna, as the docs write it).
