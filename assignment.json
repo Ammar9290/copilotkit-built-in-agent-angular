@@ -5,8 +5,8 @@
   "docBase": "https://docs.copilotkit.ai/angular/",
   "versions": {
     "@copilotkit/angular": "0.7.0",
-    "@copilotkit/runtime": "1.91.0",
-    "@copilotkit/core": "1.91.0",
+    "@copilotkit/runtime": "1.92.0",
+    "@copilotkit/core": "1.92.0",
     "@ag-ui/client": "1.0.5",
     "@angular/core": "22.3.2"
   },

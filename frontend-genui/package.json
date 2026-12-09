@@ -16,7 +16,7 @@
     "@angular/platform-browser": "^22.3.2",
     "@angular/router": "^22.3.2",
     "@copilotkit/angular": "^0.7.0",
-    "@copilotkit/runtime": "^1.91.0",
+    "@copilotkit/runtime": "^1.92.0",
     "@tanstack/ai": "^1.11.0",
     "@tanstack/ai-openai": "^1.2.1",
     "@valibot/to-json-schema": "^1.8.1",
