@@ -101,12 +101,10 @@
       "child": true,
       "docPath": "custom-look-and-feel/headless-ui",
       "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        5
-      ],
+      "status": "✅",
+      "findings": [],
       "notes": [
-        "Issue: verbatim headless chat fails `ng serve` with TS2739 (AbstractAgent / @ag-ui/client 1.0.2 vs 1.0.5) on today's packages; new break vs the team doc's ✅ (worked on the older @copilotkit/core 1.85.0 lockfile). Runs isolated in frontend-headless/ (:4351)."
+        "2026-12-09: now working: the headless chat compiles and answers on CopilotKit 1.92.0 / @copilotkit/angular 0.7.0; CI probe 2/2 pass."
       ],
       "probed": false,
       "links": []
