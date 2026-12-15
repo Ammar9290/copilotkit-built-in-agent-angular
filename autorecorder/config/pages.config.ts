@@ -462,6 +462,8 @@ export const PAGES = definePages([
     prompt: 'Show a card with a slider for seats, a checkbox and a primary button',
     waitAfterPromptMs: 4000,
     timeouts: SLOW,
+    // 2026-12-15 (owner): the agent needs more time here; wait up to 120 s for the card after the run.
+    demo: { render: { selector: '[data-generative-ui-surface], .a2ui-surface', timeoutMs: 120_000 } },
   },
   {
     id: 'generative-ui-components-transports',

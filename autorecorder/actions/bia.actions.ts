@@ -170,8 +170,12 @@ export const runThreadsDrawerAction: PageActionHandler = async (page, config, _r
 /** Headless Threads: the injectThreads list shows the conversation. */
 export const runHeadlessThreadsAction: PageActionHandler = async (page, config, _root, ctx) => {
   const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
-  await settle(page, msgCount, ctx);
-  await sleep(3000);
+  // 2026-12-15 (owner): wait longer so the agent's reply is on screen before moving to the list:
+  // a longer quiet window, then up to 60 s more for reply text, then a reading pause on it.
+  await settle(page, msgCount, ctx, 8000);
+  for (let i = 0; i < 60 && !(await lastReply(page)); i++) await sleep(1000);
+  await glideTo(page, lastMessage(page), 2000);
+  await sleep(5000);
   const list = page.locator('app-thread-list').first();
   await glideTo(page, list, 2500);
   const hasThread = (await list.locator('button').count()) > 1;
@@ -384,8 +388,10 @@ export const runGenuiSurfaceAction: PageActionHandler = async (page, config, _ro
     .catch(() => [] as string[]);
   const sentAt = Date.now();
   const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  // A page may ask for a longer wait with `demo.render.timeoutMs` (2026-12-15, owner: Theming).
+  const waitS = Math.round((config.demo?.render?.timeoutMs ?? 30000) / 1000);
   await Promise.race([
-    settle(page, msgCount, ctx),
+    settle(page, msgCount, ctx, waitS > 30 ? 10000 : 3000),
     waitForUiOrRunEnd(
       page,
       page.waitForFunction(
@@ -399,8 +405,8 @@ export const runGenuiSurfaceAction: PageActionHandler = async (page, config, _ro
       { timeoutMs: 180000, sinceT: sentAt },
     ),
   ]).catch(() => undefined);
-  // The reply text can finish before the surface paints: give it up to 30 s, as a person would wait.
-  for (let i = 0; i < 30 && (await surfacesShown(page, surfacesBefore)).shown === 0; i++) await sleep(1000);
+  // The reply text can finish before the surface paints: give it up to 30 s (or the page's own wait), as a person would wait.
+  for (let i = 0; i < waitS &&(await surfacesShown(page, surfacesBefore)).shown === 0; i++) await sleep(1000);
   const s = await surfacesShown(page, surfacesBefore);
   void checkpoint('genui', 'generative-UI surface rendered with visible content', async () =>
     s.added > 0 && s.shown > 0 ? `${s.added} new or changed surface(s), ${s.shown} with visible content` : null,
