@@ -6,6 +6,9 @@ set -eu
 : > frontend/.env
 if [ -n "${OPENAI_API_KEY:-}" ]; then
   printf 'OPENAI_API_KEY=%s\n' "$OPENAI_API_KEY" >> frontend/.env
+  # ADDED: Voice page. Its runtime's transcription service reads OPENAI_TRANSCRIPTION_API_KEY (the page's own
+  # variable); the same OpenAI key serves for Whisper.
+  printf 'OPENAI_TRANSCRIPTION_API_KEY=%s\n' "$OPENAI_API_KEY" >> frontend/.env
 else
   echo "::warning::secret OPENAI_API_KEY is not set; the servers start, but every BuiltInAgent call fails"
 fi

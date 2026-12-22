@@ -8,6 +8,12 @@ import { type Page } from 'playwright';
 
 import { waitForPageReady } from '../core/page-ready';
 import {
+  BACKEND_ACTIONS,
+  runA2uiAction,
+  runAttachmentsAction,
+  runAuthPageAction,
+  runOpenGenUiAction,
+  runVoicePageAction,
   runAgentReadonlyAction,
   runCssAction,
   runFrontendToolsAction,
@@ -51,6 +57,14 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'generative-ui-components-transports': runGenuiSurfaceAction,
   'generative-ui-components-markdown-mode': runGenuiSurfaceAction,
   'generative-ui-components-from-a2ui': runGenuiSurfaceAction,
+  // ADDED 2026-12-22 (owner's page list).
+  'multimodal-attachments': runAttachmentsAction,
+  voice: runVoicePageAction,
+  'generative-ui-a2ui': runA2uiAction,
+  'generative-ui-open-generative-ui': runOpenGenUiAction,
+  auth: runAuthPageAction,
+  // Backend pages taken out of the QA-RULES §9 exclusion by the owner: chat + probe panel / AG-UI readouts.
+  ...BACKEND_ACTIONS,
 };
 
 // server-tools / model-selection / advanced-configuration: app-agent-picker-chat preselects its first

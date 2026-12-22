@@ -31,9 +31,10 @@ import * as modelSelection from "./agents/model-selection";
 import * as serverTools from "./agents/server-tools";
 import * as agentRunner from "./backend/agent-runner";
 import * as copilotRuntime from "./backend/copilot-runtime";
-import * as customAgUiAgent from "./backend/custom-ag-ui-agent";
 import * as customAgent from "./backend/custom-agent";
 import * as runtimeEndpoints from "./backend/runtime-endpoints";
+import { authListener } from "./backend/auth"; // ADDED: Authentication page
+import { createTranscriptionService } from "./lib/transcription-service"; // ADDED: Voice page (generic /voice backend)
 
 // ---------------------------------------------------------------------------
 // QUICKSTART — "Create the Copilot Runtime", verbatim agent.
@@ -207,13 +208,51 @@ const builtInAgentListener = createCopilotNodeListener({
   cors: true,
 });
 
+// ---------------------------------------------------------------------------
+// ADDED 2026-12-22 — runtimes for the Voice, A2UI and Authentication pages.
+// ---------------------------------------------------------------------------
+// Voice: the Angular page's "Voice backend setup" link opens the generic /voice
+// page, whose backend is a Next.js route (`createCopilotRuntimeHandler`, basePath
+// "/api/copilotkit-voice"). Ported to a Node listener; the agent is the
+// quickstart's (the page's `createBuiltInAgent()` is a demo helper it never shows).
+const voiceRuntime = new CopilotRuntime({
+  agents: { default: quickstartAgent() },
+  transcriptionService: createTranscriptionService(),
+});
+const voiceListener = createCopilotNodeListener({
+  runtime: voiceRuntime,
+  basePath: "/api/copilotkit-voice",
+  cors: true,
+});
+
+// A2UI: the A2UI page shows no runtime step; the Copilot Runtime page's
+// "Pass `a2ui: {}`" is used, on its own path.
+const a2uiRuntime = new CopilotRuntime({
+  agents: { default: quickstartAgent() },
+  a2ui: {}, // enables A2UI rendering for all agents
+});
+const a2uiListener = createCopilotNodeListener({
+  runtime: a2uiRuntime,
+  basePath: "/api/copilotkit-a2ui",
+  cors: true,
+});
+
+// Authentication: the page's onRequest-hook listener, under /auth so it keeps
+// the page's basePath "/api/copilotkit".
+const authPageListener = authListener();
+
 // The quickstart's `createServer(createCopilotNodeListener(...)).listen(port)`,
-// with a second listener routed by path.
-createServer((req, res) =>
-  req.url?.startsWith("/api/copilotkit-builtin")
-    ? builtInAgentListener(req, res)
-    : listener(req, res),
-).listen(port, () => {
+// with more listeners routed by path.
+createServer((req, res) => {
+  if (req.url?.startsWith("/api/copilotkit-builtin")) return builtInAgentListener(req, res);
+  if (req.url?.startsWith("/api/copilotkit-voice")) return voiceListener(req, res);
+  if (req.url?.startsWith("/api/copilotkit-a2ui")) return a2uiListener(req, res);
+  if (req.url?.startsWith("/auth/")) {
+    req.url = req.url.slice("/auth".length);
+    return authPageListener(req, res);
+  }
+  return listener(req, res);
+}).listen(port, () => {
   console.log(`Copilot Runtime listening at http://localhost:${port}/api/copilotkit`);
   console.log(`Built-in Agent pages runtime at http://localhost:${port}/api/copilotkit-builtin`);
   if (!process.env["OPENAI_API_KEY"]) {
@@ -251,7 +290,6 @@ function withCors(handle: (req: IncomingMessage, res: ServerResponse) => unknown
 export const SNIPPET_RUNTIMES: Array<{ port: number; name: string; create: () => Parameters<typeof createCopilotNodeHandler>[0] }> = [
   { port: 8452, name: "Copilot Runtime — Setting up the runtime", create: copilotRuntime.settingUpTheRuntime }, // CHANGED: harness port (doc: 8210), QA-RULES §4
   { port: 8453, name: "Copilot Runtime — The default agent", create: copilotRuntime.theDefaultAgent }, // CHANGED: harness port (doc: 8211), QA-RULES §4
-  { port: 8454, name: "Write your own AG-UI agent — Register it in the runtime", create: customAgUiAgent.registerItInTheRuntime }, // CHANGED: harness port (doc: 8212), QA-RULES §4
   { port: 8455, name: "AgentRunner — Choosing a runner", create: agentRunner.choosingARunner }, // CHANGED: harness port (doc: 8213), QA-RULES §4
   { port: 8456, name: "AgentRunner — Bounding in-memory history", create: agentRunner.boundingInMemoryHistory }, // CHANGED: harness port (doc: 8214), QA-RULES §4
   { port: 8457, name: "AgentRunner — SqliteAgentRunner", create: agentRunner.sqliteRunner }, // CHANGED: harness port (doc: 8215), QA-RULES §4

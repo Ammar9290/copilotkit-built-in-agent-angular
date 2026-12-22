@@ -28,6 +28,8 @@ const TARGETS = [
   '../frontend-genui/src/subpages', // ADDED: sub-page harness (dispatch, stand-ins)
   '../frontend-genui/src/main.ts', // ADDED
   'backend',
+  'lib', // ADDED 2026-12-22: Voice transcription service
+  'doc-verbatim', // ADDED 2026-12-22: quoted snippets that cannot compile as published
 ];
 
 const EXTENSIONS = ['.ts', '.mts', '.html', '.css'];

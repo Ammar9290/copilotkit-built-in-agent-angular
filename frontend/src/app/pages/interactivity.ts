@@ -31,27 +31,6 @@ import { Callout, Panel, SourceCode, TryIt } from '../components/ui';
 export class SharedStatePage {}
 
 @Component({
-  imports: [RouteHeader, Panel, Callout, DocSnippetView],
-  template: `
-    <app-route-header path="/shared-state/rendering-in-app" />
-    <div class="space-y-6">
-      <ui-callout title="No Angular version" tone="warn">
-        With Angular selected, the doc sidebar still links this page, and every sample on it is React
-        (<code>useAgent</code>, <code>useEffect</code>, <code>&lt;CopilotKit&gt;</code>). Nothing is
-        mounted. The Angular equivalent of reading <code>agent.state</code> is Shared State's
-        <code>injectAgentStore</code>, which runs on that route.
-      </ui-callout>
-      <ui-panel heading="The page's samples">
-        <ui-doc-snippet page="shared-state__rendering-in-app" heading="The pattern" reason="React." />
-        <ui-doc-snippet page="shared-state__rendering-in-app" heading="Put it anywhere in your layout" reason="React." />
-        <ui-doc-snippet page="shared-state__rendering-in-app" heading="Writing back from the main view" reason="React." />
-      </ui-panel>
-    </div>
-  `,
-})
-export class RenderingInAppPage {}
-
-@Component({
   imports: [RouteHeader, Panel, TryIt, SourceCode],
   template: `
     <app-route-header path="/shared-state/agent-readonly" />
@@ -145,27 +124,6 @@ export class UseInterruptPage {}
   `,
 })
 export class HeadlessInterruptsPage {}
-
-@Component({
-  imports: [RouteHeader, Panel, Callout, DocSnippetView],
-  template: `
-    <app-route-header path="/human-in-the-loop/governed-actions" />
-    <div class="space-y-6">
-      <ui-callout title="No Angular version" tone="warn">
-        The doc sidebar links this page with Angular selected. Its frontend samples are React
-        (<code>useInterrupt</code>, <code>useHumanInTheLoop</code>) and its agent sample is a
-        LangGraph Python tool. Nothing is mounted.
-      </ui-callout>
-      <ui-panel heading="The page's samples">
-        <ui-doc-snippet page="human-in-the-loop__governed-actions" heading="Action envelope" reason="Type only." />
-        <ui-doc-snippet page="human-in-the-loop__governed-actions" heading="Inline approval with \`useInterrupt\`" [index]="0" reason="React." />
-        <ui-doc-snippet page="human-in-the-loop__governed-actions" heading="Inline approval with \`useInterrupt\`" [index]="1" reason="LangGraph Python, not a BuiltInAgent." />
-        <ui-doc-snippet page="human-in-the-loop__governed-actions" heading="Tool-call approval with \`useHumanInTheLoop\`" reason="React." />
-      </ui-panel>
-    </div>
-  `,
-})
-export class GovernedActionsPage {}
 
 @Component({
   imports: [RouteHeader, Panel, Callout, TryIt, SourceCode, DocSnippetView],

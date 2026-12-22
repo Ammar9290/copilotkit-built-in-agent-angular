@@ -26,3 +26,5 @@ frontend/VERSIONS.md
 .DS_Store
 Thumbs.db
 out/
+# AgentRunner page: SqliteAgentRunner database (created at runtime)
+frontend/data/

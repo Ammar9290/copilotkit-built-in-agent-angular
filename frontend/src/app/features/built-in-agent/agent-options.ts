@@ -11,7 +11,6 @@ export const BUILT_IN = 'http://localhost:8450/api/copilotkit-builtin'; // CHANG
 export const SNIPPET_RUNTIME = {
   setup: 'http://localhost:8452/api/copilotkit', // CHANGED: harness port (doc: 8210), QA-RULES §4
   defaultAgent: 'http://localhost:8453/api/copilotkit', // CHANGED: harness port (doc: 8211), QA-RULES §4
-  echo: 'http://localhost:8454/api/copilotkit', // CHANGED: harness port (doc: 8212), QA-RULES §4
   runnerExplicit: 'http://localhost:8455/api/copilotkit', // CHANGED: harness port (doc: 8213), QA-RULES §4
   runnerBounded: 'http://localhost:8456/api/copilotkit', // CHANGED: harness port (doc: 8214), QA-RULES §4
   runnerSqlite: 'http://localhost:8457/api/copilotkit', // CHANGED: harness port (doc: 8215), QA-RULES §4
@@ -274,16 +273,6 @@ export const RUNTIME_ENDPOINTS_AGENTS: AgentOption[] = [
   },
 ];
 
-export const CUSTOM_AG_UI_AGENTS: AgentOption[] = [
-  {
-    id: 'default',
-    runtimeUrl: SNIPPET_RUNTIME.echo,
-    section: 'Register it in the runtime — EchoAgent',
-    prompt: 'hello',
-    expect: 'You said: hello',
-  },
-];
-
 export const AGENT_RUNNER_AGENTS: AgentOption[] = [
   { id: 'default', runtimeUrl: SNIPPET_RUNTIME.runnerExplicit, section: 'Choosing a runner', prompt: 'Say hello.' },
   {
@@ -297,7 +286,7 @@ export const AGENT_RUNNER_AGENTS: AgentOption[] = [
     runtimeUrl: SNIPPET_RUNTIME.runnerSqlite,
     section: 'SqliteAgentRunner',
     prompt: 'Say hello.',
-    expect: 'fails to start: dbPath "./data/threads.db" names a directory the page never creates.',
+    expect: 'fails to start unless ./data exists: dbPath "./data/threads.db" names a directory the page never creates (start-all.sh creates it).',
   },
   {
     id: 'default',

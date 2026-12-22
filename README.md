@@ -8,9 +8,8 @@ from the stored doc snapshot and says why it cannot run. Nothing is fixed: a
 snippet that fails as published fails here too, and the route says so.
 
 The docs start at https://docs.copilotkit.ai/quickstart. With Angular
-selected, each sidebar link resolves to its `/angular/...` page. Two pages have
-no Angular variant, so their routes point at the framework-neutral page, whose
-samples are React.
+selected, each sidebar link resolves to its `/angular/...` page. A2UI and Open
+Generative UI are not in the sidebar; the Generative UI overview links them.
 
 | Sidebar | Route | Doc page |
 | --- | --- | --- |
@@ -19,18 +18,20 @@ samples are React.
 | | `/custom-look-and-feel/css` | `/angular/custom-look-and-feel/css` |
 | | `/custom-look-and-feel/slots` | `/angular/custom-look-and-feel/slots` |
 | | `/custom-look-and-feel/headless-ui` | `/angular/custom-look-and-feel/headless-ui` |
+| | `/multimodal-attachments` | `/angular/multimodal-attachments` |
+| | `/voice` | `/angular/voice` |
 | Chat → Threads | `/threads-drawer` | `/angular/prebuilt-components/copilot-threads-drawer` |
 | | `/headless-threads` | `/angular/headless-threads` |
 | Chat | `/frontend-tools` | `/angular/frontend-tools` |
 | Generative UI → Controlled | `/generative-ui/tool-based` | `/angular/generative-ui/tool-based` |
 | | `/generative-ui/tool-rendering` | `/angular/generative-ui/tool-rendering` |
+| Generative UI (linked from the overview) | `/generative-ui/a2ui` | `/angular/generative-ui/a2ui` |
+| | `/generative-ui/open-generative-ui` | `/angular/generative-ui/open-generative-ui` |
 | Interactivity → Shared state | `/shared-state` | `/angular/shared-state` |
-| | `/shared-state/rendering-in-app` | `/shared-state/rendering-in-app` (React only) |
 | | `/shared-state/agent-readonly` | `/angular/shared-state/agent-readonly` |
 | Interactivity → Human-in-the-loop | `/human-in-the-loop` | `/angular/human-in-the-loop` |
 | | `/human-in-the-loop/use-interrupt` | `/angular/human-in-the-loop/useInterrupt` |
 | | `/human-in-the-loop/headless` | `/angular/human-in-the-loop/headless` |
-| | `/human-in-the-loop/governed-actions` | `/human-in-the-loop/governed-actions` (React only) |
 | Agent capabilities | `/multi-agent/subagents` | `/angular/multi-agent/subagents` |
 | Built-in Agent | `/server-tools` | `/angular/server-tools` |
 | | `/mcp-servers` | `/angular/mcp-servers` |
@@ -39,9 +40,9 @@ samples are React.
 | Backend → Runtime | `/backend/copilot-runtime` | `/angular/backend/copilot-runtime` |
 | | `/backend/runtime-endpoints` | `/angular/backend/runtime-endpoints` |
 | | `/backend/custom-agent` ("Use any model router") | `/angular/backend/custom-agent` |
-| | `/backend/custom-ag-ui-agent` | `/angular/backend/custom-ag-ui-agent` |
 | | `/backend/agent-runner` | `/angular/backend/agent-runner` |
 | | `/backend/ag-ui` | `/angular/backend/ag-ui` |
+| Backend | `/auth` | `/angular/auth` |
 
 `/status` in the app shows the same list with each route's status and notes.
 
@@ -55,7 +56,10 @@ Node · frontend/server.ts
   :8450/api/copilotkit          quickstart `default` agent, plus `support`,
                                 `ticketing`, `research-agent`, `weather`   (Intelligence)
   :8450/api/copilotkit-builtin  one agent per Built-in Agent / factory-mode snippet
-  :8452-8459/api/copilotkit     one runtime per Backend-page snippet that builds its own
+  :8450/api/copilotkit-voice    Voice: runtime with a transcription service
+  :8450/api/copilotkit-a2ui     A2UI: runtime with a2ui: {}
+  :8450/auth/api/copilotkit     Authentication: the page's onRequest-hook listener
+  :8452-8459/api/copilotkit     one runtime per Backend-page snippet that builds its own (8454 unused)
   :8451/api/copilotkit          Express single-route sample
   |  OPENAI_API_KEY (and other provider keys) from this process's environment
   v
@@ -207,8 +211,6 @@ Everything below was observed against this stack: `@copilotkit/angular`
   SDK negotiates the transport from the info response, and the demo's chat
   tests whether it does. Every other documented status (403, 400, 404)
   matched.
-- **Write your own AG-UI agent:** EchoAgent passes ("You said: hello"). The
-  page pins `@ag-ui/client@1.0.2`, while the runtime depends on 1.0.5.
 - **AgentRunner and persistence:** the SQLite install line conflicts on peers,
   and `dbPath: "./data/threads.db"` fails with "Cannot open database because
   the directory does not exist".

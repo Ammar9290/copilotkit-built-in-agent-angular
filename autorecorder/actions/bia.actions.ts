@@ -414,3 +414,194 @@ export const runGenuiSurfaceAction: PageActionHandler = async (page, config, _ro
   await sleep(3000);
   finish(ctx, s.shown > 0 ? undefined : `No generative-UI surface rendered (reply: "${(await lastReply(page)).slice(0, 160)}").`);
 };
+
+// ---------------------------------------------------------------------------------------------
+// ADDED 2026-12-22 (owner's page list): Voice, A2UI, Open Generative UI, Authentication, and the
+// Backend pages taken out of the QA-RULES §9 exclusion. Each checks the effect its page promises: a
+// text-only reply (a clarifying question, "I can't render that") never passes a render page.
+// ---------------------------------------------------------------------------------------------
+
+/** Voice: the mic shows (runtime advertises transcription); the take's fake mic says the prompt; the
+ * transcript lands in the composer; sending it gets a reply. */
+export const runVoicePageAction: PageActionHandler = async (page, _config, _root, ctx) => {
+  const mic = page.locator('copilot-chat-input button[aria-label="Transcribe"], button[aria-label="Transcribe"]').first();
+  if (!(await mic.waitFor({ state: 'visible', timeout: 30000 }).then(() => true, () => false))) {
+    ctx.fail('No mic (Transcribe) button in the composer: the runtime /info does not report audioFileTranscriptionEnabled: true.');
+    return;
+  }
+  await sleep(1000);
+  await glideClick(page, mic);
+  await sleep(4500); // the wav is ~2.3 s of speech
+  await glideClick(page, page.locator('button[aria-label="Finish"]').first());
+  const textarea = page.locator('copilot-chat-input textarea, copilot-chat textarea').first();
+  const got = await page
+    .waitForFunction(
+      () => Array.from(document.querySelectorAll('textarea')).some((t) => /tokyo/i.test((t as HTMLTextAreaElement).value)),
+      undefined,
+      { timeout: 45000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  const text = await textarea.inputValue().catch(() => '');
+  if (!got) {
+    ctx.fail(`The transcript never reached the composer (textarea: "${text}").`);
+    return;
+  }
+  await glideTo(page, textarea, 2500);
+  await sleep(1000);
+  const msgCount = await page.locator('copilot-chat-assistant-message').count();
+  await glideClick(page, page.locator('button[aria-label="Send message"]').first());
+  await settle(page, msgCount, ctx);
+  const reply = await lastReply(page);
+  if (!reply) ctx.fail('The transcribed message got no reply.');
+  else await glideTo(page, lastMessage(page), 2500);
+  await sleep(1500);
+};
+
+/** A2UI: the chat must render an A2UI surface; a text answer is a fail. */
+export const runA2uiAction: PageActionHandler = async (page, config, _root, ctx) => {
+  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  const surface = page.locator('copilot-a2ui-surface, copilot-a2ui-activity-renderer, copilot-a2ui-surface-outlet, .a2ui-surface').first();
+  const shown = await Promise.race([
+    surface.waitFor({ state: 'visible', timeout: 120000 }).then(() => true).catch(() => false),
+    settle(page, msgCount, ctx).then(async () => surface.isVisible().catch(() => false)),
+  ]);
+  const rendered = shown || (await surface.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false));
+  const reply = await lastReply(page);
+  if (rendered) await glideTo(page, surface, 2500);
+  else if (reply) await glideTo(page, lastMessage(page), 2500);
+  await sleep(1500);
+  finish(ctx, rendered ? undefined : `No A2UI surface rendered; the agent answered in text: "${reply.slice(0, 160)}".`);
+};
+
+/** Open Generative UI: the sandboxed iframe renders; a button in it calls setDashboardFilter. */
+export const runOpenGenUiAction: PageActionHandler = async (page, config, _root, ctx) => {
+  await page.evaluate(() => sessionStorage.removeItem('dashboard-filter')).catch(() => {});
+  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  const sel = '[data-testid="open-generative-ui-final-sandbox"]';
+  const frame = page.locator(sel).last();
+  const shown = await frame.waitFor({ state: 'visible', timeout: 150000 }).then(() => true).catch(() => false);
+  await settle(page, msgCount, ctx, 5000);
+  if (!shown) return finish(ctx, `No sandboxed UI rendered: "${(await lastReply(page)).slice(0, 160)}"`);
+  await glideTo(page, frame, 2500);
+  const btn = page.frameLocator(sel).last().getByRole('button', { name: /open/i }).first();
+  const clicked = await btn.click({ timeout: 15000 }).then(() => true).catch(() => false);
+  await sleep(2500);
+  const filter = await page.evaluate(() => sessionStorage.getItem('dashboard-filter')).catch(() => null);
+  if (!clicked) ctx.warn('Could not click an "Open" button inside the sandbox.');
+  else if (!filter) ctx.fail('Clicking a sandbox button never called setDashboardFilter (sessionStorage dashboard-filter is empty).');
+  await sleep(1500);
+};
+
+/** Authentication: signed out the runtime's onRequest hook rejects the run (no reply); signed in the agent replies. */
+export const runAuthPageAction: PageActionHandler = async (page, config, _root, ctx) => {
+  await page.locator('copilot-chat textarea').first().waitFor({ state: 'visible', timeout: 60000 });
+  await sleep(1500);
+  await sendPrompt(page, 'Are you there? (signed out)', { timeoutMs: 15000, expectInputToEmpty: false }).catch(() => {});
+  await sleep(10000);
+  const signedOut = await lastReply(page);
+  if (signedOut) ctx.fail(`Signed out, the runtime still answered: "${signedOut.slice(0, 120)}"`);
+  await glideClick(page, page.getByRole('button', { name: 'Sign in' }).first());
+  await sleep(1500);
+  const msgCount = await page.locator('copilot-chat-assistant-message').count();
+  await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  await settle(page, msgCount, ctx);
+  const reply = await lastReply(page);
+  if (!reply) ctx.fail('No reply after signing in with a valid token.');
+  else await glideTo(page, lastMessage(page), 2500);
+  await sleep(1500);
+};
+
+/**
+ * Backend pages: a take is a list of steps on the page's demo (agent-picker chat, probe panel,
+ * AG-UI readouts):
+ *   pick     click an agent-picker entry by its section label
+ *   prompt   send a message and require a non-empty assistant reply
+ *   expect   wait for an element (selector) or text; missing = the page's promised result did not happen
+ *   probes   press the probe panel's Run all; every row with a documented status must match it
+ */
+type BackendStep =
+  | { pick: string }
+  | { prompt: string; failText?: RegExp }
+  | { expect: string; label: string; fail: string; timeoutMs?: number }
+  | { probes: true };
+
+function backendTake(steps: BackendStep[]): PageActionHandler {
+  return async (page, _config, _root, ctx) => {
+    const { checkpoint } = await import('../core/timeline');
+    for (const s of steps) {
+      if ('pick' in s) {
+        const el = page.locator('nav[aria-label="Agent configurations"] button', { hasText: s.pick }).first();
+        await el.waitFor({ state: 'visible', timeout: 60000 });
+        await glideClick(page, el);
+        await sleep(2500);
+      } else if ('prompt' in s) {
+        await page.locator('copilot-chat textarea').first().waitFor({ state: 'visible', timeout: 60000 });
+        await sleep(1000);
+        const msgCount = await sendPrompt(page, s.prompt, { timeoutMs: 15000 });
+        await settle(page, msgCount, ctx);
+        const reply = await lastReply(page);
+        void checkpoint('reply', `reply to "${s.prompt}"`, async () => reply || null);
+        if (!reply) ctx.fail(`No reply to "${s.prompt}".`);
+        else if (s.failText?.test(reply)) ctx.fail(`The reply shows the run failed: "${reply.slice(0, 160)}"`);
+        else await glideTo(page, lastMessage(page), 2000);
+      } else if ('expect' in s) {
+        const el = page.locator(s.expect).first();
+        const ok = await el.waitFor({ state: 'visible', timeout: s.timeoutMs ?? 30000 }).then(() => true).catch(() => false);
+        void checkpoint(s.label, s.label, async () => (ok ? (await el.innerText().catch(() => '')) || 'shown' : null));
+        if (!ok) ctx.fail(s.fail);
+        else await glideTo(page, el, 2500);
+      } else {
+        const runAll = page.locator('[data-testid="http-probe"] button', { hasText: 'Run all' }).first();
+        await runAll.waitFor({ state: 'visible', timeout: 30000 });
+        await glideClick(page, runAll);
+        await page
+          .waitForFunction(
+            () => Array.from(document.querySelectorAll('[data-probe]')).every((r) => r.getAttribute('data-status')),
+            undefined,
+            { timeout: 45000, polling: 500 },
+          )
+          .catch(() => {});
+        const rows = await page
+          .$$eval('[data-probe]', (els) =>
+            els.map((e) => ({ label: e.getAttribute('data-probe') ?? '', status: e.getAttribute('data-status') ?? '', expect: e.getAttribute('data-expect') ?? '' })),
+          )
+          .catch(() => [] as { label: string; status: string; expect: string }[]);
+        const bad = rows.filter((r) => r.expect && r.status !== r.expect);
+        void checkpoint('probes', 'every probed route answers with the status the page documents', async () =>
+          rows.map((r) => `${r.label}: ${r.status || '-'}${r.expect ? ` (doc ${r.expect})` : ''}`).join('; ') || null,
+        );
+        if (!rows.length) ctx.fail('The probe panel showed no rows.');
+        else if (bad.length) ctx.fail(`Routes answered differently from the page: ${bad.map((r) => `${r.label} ${r.status || '-'} (doc: ${r.expect})`).join('; ')}`);
+        await glideTo(page, page.locator('[data-testid="http-probe"]').first(), 2500);
+      }
+    }
+  };
+}
+
+/** A failed run shows up in the chat as an error text, not as no text. */
+const RUN_ERROR = /needs a threadId|Agent execution failed|fetch failed|RUN_ERROR|error:/i;
+
+export const BACKEND_ACTIONS: Record<string, PageActionHandler> = {
+  // "The default agent": a chat with no agentId reaches `default`; then the /info probes.
+  'backend-copilot-runtime': backendTake([{ prompt: 'Say hello in one short sentence.', failText: RUN_ERROR }, { probes: true }]),
+  // The route table probes, then the Express single-route sample answers a chat.
+  'backend-runtime-endpoints': backendTake([{ probes: true }, { prompt: 'Say hello in one short sentence.', failText: RUN_ERROR }]),
+  // Factory mode: the AI SDK quick start, then the TanStack AI quick start.
+  'backend-custom-agent': backendTake([
+    { prompt: 'Tell me a one-line joke.', failText: RUN_ERROR },
+    { pick: 'Quick Start — TanStack AI' },
+    { prompt: 'Name three planets.', failText: RUN_ERROR },
+  ]),
+  // Runners: the explicit InMemoryAgentRunner, then SqliteAgentRunner (the page's persistence runner).
+  'backend-agent-runner': backendTake([
+    { prompt: 'Say hello in one short sentence.', failText: RUN_ERROR },
+    { pick: 'SqliteAgentRunner' },
+    { prompt: 'Say hello in one short sentence.', failText: RUN_ERROR },
+  ]),
+  // injectAgentStore("research-agent"): the message count rises with the run.
+  'backend-ag-ui': backendTake([
+    { prompt: 'Summarize what AG-UI is in one sentence.', failText: RUN_ERROR },
+    { expect: 'app-agent-status p:has-text("messages"):not(:has-text("0 messages"))', label: 'injectAgentStore message count rose', fail: 'The injectAgentStore message count never rose.' },
+  ]),
+};

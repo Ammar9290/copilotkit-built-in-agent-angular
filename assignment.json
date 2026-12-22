@@ -110,6 +110,39 @@
       "links": []
     },
     {
+      "id": "multimodal-attachments",
+      "label": "Multimodal Attachments",
+      "kind": "guide",
+      "group": "Chat",
+      "child": true,
+      "docPath": "multimodal-attachments",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-22: added from the owner's page list. Local probe 2/2 pass on CopilotKit 1.92.0 / @copilotkit/angular 0.7.0: the chart image attached through the composer's attachment menu reaches the model (reply names the chart title and Q4 = 300)."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "voice",
+      "label": "Voice",
+      "kind": "guide",
+      "group": "Chat",
+      "child": true,
+      "docPath": "voice",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-22: added from the owner's page list. Local probe 2/2 pass: the mic shows (runtime /info audioFileTranscriptionEnabled: true), the fake-mic wav is transcribed into the composer (\"What is the weather in Tokyo?\") and the sent message gets a reply.",
+        "Note: the page's \"Voice backend setup\" link opens the generic /voice page, whose backend is a Next.js route; ported to the Node runtime (frontend/server.ts /api/copilotkit-voice) with its createTranscriptionService. Needs @copilotkit/voice and OPENAI_TRANSCRIPTION_API_KEY."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
       "id": "threads-drawer",
       "label": "Threads Drawer",
       "kind": "guide",
@@ -205,6 +238,44 @@
       ]
     },
     {
+      "id": "generative-ui-a2ui",
+      "label": "A2UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/a2ui",
+      "reachable": "in-content",
+      "status": "❌",
+      "findings": [
+        9
+      ],
+      "notes": [
+        "Linked from the Generative UI overview (/angular/generative-ui), not in the sidebar.",
+        "Issue: the provider passes catalog: productCatalog, which the page never defines (nor dynamicString, AcmeBadge, PanelComponent); without a catalog A2UI stays off and the agent's run ends with nothing rendered. FINDINGS.md #9. Local probe 2/2 fail, 2026-12-22."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-open-generative-ui",
+      "label": "Open Generative UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/open-generative-ui",
+      "reachable": "in-content",
+      "status": "❌",
+      "findings": [
+        10
+      ],
+      "notes": [
+        "Linked from the Generative UI overview (/angular/generative-ui), not in the sidebar.",
+        "Issue: with the page's openGenerativeUI provider config the agent calls generateSandboxedUi and the tool renderer mounts, but no sandboxed UI ever renders: the page never shows the runtime side (CopilotRuntime openGenerativeUI). FINDINGS.md #10. Local probe 2/2 fail, 2026-12-22."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
       "id": "shared-state",
       "label": "Shared State",
       "kind": "guide",
@@ -222,25 +293,6 @@
           "loom": null
         }
       ]
-    },
-    {
-      "id": "shared-state-rendering-in-app",
-      "label": "Render agent state in your app",
-      "kind": "guide",
-      "group": "Shared State",
-      "child": true,
-      "docPath": "https://docs.copilotkit.ai/shared-state/rendering-in-app",
-      "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        1
-      ],
-      "notes": [
-        "React-only: no Angular variant; the sidebar links the framework-neutral page, whose frontend code is React.",
-        "Issue: React-only page in the Angular sidebar; nothing to run in Angular (harness quotes it, no demo)."
-      ],
-      "probed": false,
-      "links": []
     },
     {
       "id": "agent-readonly",
@@ -312,25 +364,6 @@
       ],
       "notes": [
         "Issue: interruptController on the 'ticketing' agent stays idle; no documented BuiltInAgent setup emits an interrupt."
-      ],
-      "probed": false,
-      "links": []
-    },
-    {
-      "id": "governed-actions",
-      "label": "Governed Action Approval UI",
-      "kind": "guide",
-      "group": "Human-in-the-loop",
-      "child": true,
-      "docPath": "https://docs.copilotkit.ai/human-in-the-loop/governed-actions",
-      "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        3
-      ],
-      "notes": [
-        "React-only: no Angular variant; the sidebar links the framework-neutral page, whose frontend code is React. Its backend half is a LangGraph Python tool, not a BuiltInAgent.",
-        "Issue: nothing to run with Angular + Built-in Agent (harness quotes it, no demo)."
       ],
       "probed": false,
       "links": []
@@ -439,26 +472,28 @@
       "reachable": "sidebar",
       "status": "✅",
       "findings": [],
-      "notes": [],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "probed": false,
+      "notes": [
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion. Route checked against the live doc: only prose changed since the snapshot, no code.",
+        "2026-12-22: local probe 2/2 pass: a chat with no agentId reaches the runtime's `default` agent, and GET /info on the main, \"Setting up the runtime\" and \"The default agent\" runtimes answers 200 as the page says."
+      ],
+      "probed": true,
       "links": []
     },
     {
       "id": "backend-runtime-endpoints",
-      "label": "Runtime Endpoints",
+      "label": "Runtime HTTP endpoints",
       "kind": "guide",
       "group": "Backend",
       "child": true,
       "docPath": "backend/runtime-endpoints",
       "reachable": "sidebar",
-      "status": null,
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Not tested: Backend section (QA-RULES §9)."
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion. Route checked against the live doc: only prose changed since the snapshot, no code.",
+        "2026-12-22: every documented route status matches (info 200, threads without agentId on Intelligence 400, threads without identifyUser 403, stop with a bad body 400, connect to an unknown agent 404, single-route envelope 200, single-route GET /info 404). The Angular client negotiates the single-route Express runtime and replies (2/2 on a fresh 1.92.0 runtime). The local recorder probe failed only because this machine's :8451 server was a stale 1.89.0 process; CI starts fresh servers."
       ],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "probed": false,
+      "probed": true,
       "links": []
     },
     {
@@ -469,64 +504,66 @@
       "child": true,
       "docPath": "backend/custom-agent",
       "reachable": "sidebar",
-      "status": null,
-      "findings": [],
-      "notes": [
-        "Not tested: Backend section (QA-RULES §9)."
+      "status": "❌",
+      "findings": [
+        11
       ],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "probed": false,
-      "links": []
-    },
-    {
-      "id": "backend-custom-ag-ui-agent",
-      "label": "Custom AG-UI Agent",
-      "kind": "guide",
-      "group": "Backend",
-      "child": true,
-      "docPath": "backend/custom-ag-ui-agent",
-      "reachable": "sidebar",
-      "status": null,
-      "findings": [],
       "notes": [
-        "Not tested: Backend section (QA-RULES §9)."
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion. Route checked against the live doc: only prose changed since the snapshot, no code.",
+        "Issue: every TanStack AI factory sample fails on each run with RUN_ERROR \"chat() needs a threadId\" (@tanstack/ai 1.11.0; the page pins no version and its chat() calls pass no threadId), so the TanStack AI tabs never reply; the AI SDK tabs work. FINDINGS.md #11. Local probe 2/2 fail, confirmed on a fresh 1.92.0 runtime, 2026-12-22."
       ],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "probed": false,
+      "probed": true,
       "links": []
     },
     {
       "id": "backend-agent-runner",
-      "label": "Agent Runner",
+      "label": "AgentRunner and persistence",
       "kind": "guide",
       "group": "Backend",
       "child": true,
       "docPath": "backend/agent-runner",
       "reachable": "sidebar",
-      "status": null,
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Not tested: Backend section (QA-RULES §9)."
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion. Route checked against the live doc: only prose changed since the snapshot, no code.",
+        "2026-12-22: local probe 2/2 pass: the explicit InMemoryAgentRunner and SqliteAgentRunner runtimes both reply. SqliteAgentRunner needs ./data to exist first (minor note in FINDINGS.md; start-all.sh creates it, ADDED)."
       ],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "probed": false,
+      "probed": true,
       "links": []
     },
     {
       "id": "backend-ag-ui",
-      "label": "AG-UI",
+      "label": "Connect AG-UI agents",
       "kind": "guide",
       "group": "Backend",
       "child": true,
       "docPath": "backend/ag-ui",
       "reachable": "sidebar",
-      "status": null,
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Not tested: Backend section (QA-RULES §9)."
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion. Route checked against the live doc: only prose changed since the snapshot, no code.",
+        "2026-12-22: local probe 2/2 pass: injectAgentStore(\"research-agent\") follows the run (message count rises) and the reply streams in."
       ],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
-      "probed": false,
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "auth",
+      "label": "Authentication",
+      "kind": "guide",
+      "group": "Backend",
+      "child": true,
+      "docPath": "auth",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-22: added by the owner's decision, out of the QA-RULES §9 Backend exclusion. Local probe 2/2 pass: signed out, the runtime's onRequest hook rejects the run (401, no reply); signed in (Authorization: Bearer via CopilotKit.updateRuntime) the agent replies.",
+        "Note: readSessionToken() and verifySession() are never defined on the page; the demo uses the Showcase token demo-token-123 (the page's DEMO_AUTH_HEADERS)."
+      ],
+      "probed": true,
       "links": []
     },
     {

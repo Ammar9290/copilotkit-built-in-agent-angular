@@ -6,9 +6,7 @@
  * Groups mirror the sidebar at https://docs.copilotkit.ai/quickstart with the
  * Angular framework selected and no agent backend selected (so the backend is
  * CopilotKit's own BuiltInAgent). Every page links to its `/angular/...`
- * variant. Two pages in that sidebar have no Angular variant — "Render agent
- * state in your app" and "Governed Action Approval UI" — so they point at the
- * framework-neutral page, whose snippets are React.
+ * variant.
  */
 
 /**
@@ -61,9 +59,6 @@ export interface NavGroup {
   title: string;
   routes: RouteMeta[];
 }
-
-const REACT_ONLY =
-  'No Angular variant of this page exists. The doc sidebar links the framework-neutral page, whose frontend code is React (useAgent / useInterrupt / useHumanInTheLoop). Quoted, not mounted.';
 
 export const NAV: NavGroup[] = [
   {
@@ -122,6 +117,26 @@ export const NAV: NavGroup[] = [
         docPath: '/angular/custom-look-and-feel/headless-ui',
         summary: 'A transcript and composer rendered from injectAgentStore, run through CopilotKitCore.runAgent.',
         status: 'working',
+      },
+      {
+        // ADDED 2026-12-22 (owner's page list)
+        path: '/multimodal-attachments',
+        hasDemo: true,
+        title: 'Multimodal Attachments',
+        docPath: '/angular/multimodal-attachments',
+        summary: 'copilot-chat with an AttachmentsConfig: file picker, drag and drop and paste; files go inline as base64.',
+        status: 'working',
+      },
+      {
+        // ADDED 2026-12-22 (owner's page list)
+        path: '/voice',
+        hasDemo: true,
+        title: 'Voice',
+        docPath: '/angular/voice',
+        summary: 'The composer mic on a runtime with a transcription service, plus a getWeather renderer.',
+        status: 'working',
+        statusNote:
+          'The page links its backend setup to the generic /voice page (Next.js route only); ported to the Node runtime here. Needs OPENAI_TRANSCRIPTION_API_KEY.',
       },
     ],
   },
@@ -187,6 +202,28 @@ export const NAV: NavGroup[] = [
         status: 'partial',
         statusNote:
           'Both snippets mount. The browser handler fetches /api/weather, which nothing on the page defines; the dev server redirects it to /, so the tool result is this app’s HTML shell. The server variant needs a server getWeather taking city; the Server Tools page’s getWeather takes location, so the card shows no city.',
+      },
+      {
+        // ADDED 2026-12-22 (owner's page list); linked from the Generative UI overview
+        path: '/generative-ui/a2ui',
+        hasDemo: true,
+        title: 'A2UI',
+        docPath: '/angular/generative-ui/a2ui',
+        summary: 'provideCopilotKit a2ui: a typed catalog, Custom Element entries, catalog CSS and recovery thresholds.',
+        status: 'broken',
+        statusNote:
+          'The provider passes catalog: productCatalog, which the page never defines (nor dynamicString, AcmeBadge, PanelComponent); without a catalog A2UI stays off (FINDINGS.md #9).',
+      },
+      {
+        // ADDED 2026-12-22 (owner's page list); linked from the Generative UI overview
+        path: '/generative-ui/open-generative-ui',
+        hasDemo: true,
+        title: 'Open Generative UI',
+        docPath: '/angular/generative-ui/open-generative-ui',
+        summary: 'openGenerativeUI in provideCopilotKit: sandboxed HTML/CSS/JS in the chat with one host function.',
+        status: 'broken',
+        statusNote:
+          'The agent calls generateSandboxedUi and the tool renderer mounts, but no sandbox ever renders: the page shows only the frontend opt-in, never the runtime side (FINDINGS.md #10).',
       },
     ],
   },
@@ -299,14 +336,6 @@ export const NAV: NavGroup[] = [
         status: 'working',
       },
       {
-        path: '/shared-state/rendering-in-app',
-        title: 'Render agent state in your app',
-        docPath: '/shared-state/rendering-in-app',
-        summary: 'A canvas rendered from agent.state outside the chat, with a write-back handler.',
-        status: 'reference',
-        statusNote: REACT_ONLY,
-      },
-      {
         path: '/shared-state/agent-readonly',
         hasDemo: true,
         title: 'Agent Read-Only Context',
@@ -346,14 +375,6 @@ export const NAV: NavGroup[] = [
         status: 'partial',
         statusNote:
           'Mounted against a "ticketing" agent the harness registers, and idle for the same reason as Pausing the Agent for Input: no documented BuiltInAgent configuration emits an interrupt.',
-      },
-      {
-        path: '/human-in-the-loop/governed-actions',
-        title: 'Governed Action Approval UI',
-        docPath: '/human-in-the-loop/governed-actions',
-        summary: 'An approval card over a GovernedAction envelope, via an interrupt or a HITL tool.',
-        status: 'reference',
-        statusNote: `${REACT_ONLY} The backend half is a LangGraph Python tool, not a BuiltInAgent.`,
       },
     ],
   },
@@ -446,19 +467,9 @@ export const NAV: NavGroup[] = [
         title: 'Use any model router',
         docPath: '/angular/backend/custom-agent',
         summary: 'BuiltInAgent factory mode over the AI SDK, TanStack AI, and a custom event generator.',
-        status: 'partial',
+        status: 'broken',
         statusNote:
-          'The AI SDK and Custom tabs run. Every TanStack AI tab fails with "chat() needs a threadId" on @tanstack/ai 1.5.0, and none type-checks. The Custom quick start fetches https://your-llm-api.com, a placeholder. Reasoning samples need ANTHROPIC_API_KEY.',
-      },
-      {
-        path: '/backend/custom-ag-ui-agent',
-        hasDemo: true,
-        title: 'Write your own AG-UI agent',
-        docPath: '/angular/backend/custom-ag-ui-agent',
-        summary: 'An AbstractAgent subclass registered as default on its own runtime, and the clone override.',
-        status: 'partial',
-        statusNote:
-          'EchoAgent runs on its own runtime. SupportAgent needs a SupportClient implementation the page never provides, and the HttpAgent sample needs AGENT_URL; both are quoted.',
+          'The AI SDK tabs run. Every TanStack AI tab fails with "chat() needs a threadId" (@tanstack/ai 1.11.0; FINDINGS.md #11). The Custom quick start fetches https://your-llm-api.com, a placeholder. Reasoning samples need ANTHROPIC_API_KEY.',
       },
       {
         path: '/backend/agent-runner',
@@ -468,7 +479,7 @@ export const NAV: NavGroup[] = [
         summary: 'InMemoryAgentRunner explicit and bounded, SqliteAgentRunner, onConcurrentRun, and a subclassed runner.',
         status: 'partial',
         statusNote:
-          'Each runner gets its own runtime. The page’s install line (npm install @copilotkit/sqlite-runner better-sqlite3) resolves better-sqlite3 13, which conflicts with sqlite-runner’s ^12.2.0 peer range. Installed anyway, SqliteAgentRunner fails to start: its dbPath "./data/threads.db" names a directory the page never creates.',
+          'Each runner gets its own runtime. The page’s install line (npm install @copilotkit/sqlite-runner better-sqlite3) resolves better-sqlite3 13, which conflicts with sqlite-runner’s ^12.2.0 peer range. Installed anyway, SqliteAgentRunner fails to start until ./data exists: its dbPath "./data/threads.db" names a directory the page never creates (start-all.sh creates it, ADDED).',
       },
       {
         path: '/backend/ag-ui',
@@ -479,6 +490,16 @@ export const NAV: NavGroup[] = [
         status: 'partial',
         statusNote:
           'The two Angular components run against a "research-agent" the harness registers. The HttpAgent at localhost:8000 is quoted: there is no AG-UI server there.',
+      },
+      {
+        // ADDED 2026-12-22 (owner's page list; in the Backend section of the sidebar)
+        path: '/auth',
+        hasDemo: true,
+        title: 'Authentication',
+        docPath: '/angular/auth',
+        summary: 'Bearer headers through CopilotKit.updateRuntime, and an onRequest hook that rejects requests without a valid session.',
+        status: 'working',
+        statusNote: 'readSessionToken() and verifySession() are never defined on the page; the demo uses the Showcase token demo-token-123.',
       },
     ],
   },

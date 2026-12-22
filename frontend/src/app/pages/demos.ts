@@ -18,7 +18,6 @@ import {
   ADVANCED_CONFIGURATION_AGENTS,
   AGENT_RUNNER_AGENTS,
   COPILOT_RUNTIME_AGENTS,
-  CUSTOM_AG_UI_AGENTS,
   FACTORY_AGENTS,
   MCP_SERVERS_AGENTS,
   MODEL_SELECTION_AGENTS,
@@ -48,6 +47,9 @@ import { ResumeThreadChatComponent } from '../features/threads/resume-thread-cha
 import { ThreadListComponent } from '../features/threads/thread-list.component';
 import { BackgroundChatComponent } from '../features/frontend-tools/background-chat.component';
 import { SubagentsFeatureComponent } from '../features/subagents/subagents-feature.component';
+import { MediaChatComponent } from '../features/attachments/media-chat.component';
+import { VoiceChatComponent } from '../features/voice/voice-chat.component';
+import { AuthChatComponent } from '../features/auth/auth-chat.component';
 
 const MAIN = 'http://localhost:8450/api/copilotkit'; // CHANGED: harness port (doc: 8200), QA-RULES §4
 
@@ -294,18 +296,21 @@ const INFO_PROBES: Probe[] = [
     method: 'GET',
     url: `${MAIN}/info`,
     docSays: 'the agents the runtime advertises, under exactly the names the frontend must use.',
+    expect: 200, // ADDED 2026-12-22: status the page documents
   },
   {
     label: '"Setting up the runtime" — GET /info',
     method: 'GET',
     url: `${SNIPPET_RUNTIME.setup}/info`,
     docSays: 'the registered agents — this runtime registers none.',
+    expect: 200, // ADDED 2026-12-22: status the page documents
   },
   {
     label: '"The default agent" — GET /info',
     method: 'GET',
     url: `${SNIPPET_RUNTIME.defaultAgent}/info`,
     docSays: 'a single agent under the key "default".',
+    expect: 200, // ADDED 2026-12-22: status the page documents
   },
 ];
 
@@ -331,6 +336,7 @@ const ENDPOINT_PROBES: Probe[] = [
     method: 'GET',
     url: `${MAIN}/info`,
     docSays: 'registered agents and their metadata. An Intelligence runtime also returns runtimeEntitlements.',
+    expect: 200, // ADDED 2026-12-22: status the page documents
   },
   {
     label: 'Inspector metadata',
@@ -349,12 +355,14 @@ const ENDPOINT_PROBES: Probe[] = [
     method: 'GET',
     url: `${MAIN}/threads`,
     docSays: 'an Intelligence runtime answers 400 when the request has no agentId.',
+    expect: 400, // ADDED 2026-12-22: status the page documents
   },
   {
     label: 'List threads on a runtime without identifyUser',
     method: 'GET',
     url: `${SNIPPET_RUNTIME.runnerExplicit}/threads`,
     docSays: '403 without identifyUser unless threads: { access: "open" } is set.',
+    expect: 403, // ADDED 2026-12-22: status the page documents
   },
   {
     label: 'Stop a run with an invalid body',
@@ -362,6 +370,7 @@ const ENDPOINT_PROBES: Probe[] = [
     url: `${SNIPPET_RUNTIME.runnerExplicit}/agent/default/stop/no-such-thread`,
     body: { reason: 'test' },
     docSays: 'a body that carries any key other than runId is rejected with 400 and stops nothing.',
+    expect: 400, // ADDED 2026-12-22: status the page documents
   },
   {
     label: 'Connect to an unregistered agent',
@@ -369,6 +378,7 @@ const ENDPOINT_PROBES: Probe[] = [
     url: `${SNIPPET_RUNTIME.runnerExplicit}/agent/no-such-agent/connect`,
     body: { threadId: 't1', runId: 'r1', messages: [], tools: [], context: [], state: {}, forwardedProps: {} },
     docSays: '404 {"error":"Agent not found","message":"Agent \'<id>\' does not exist"}.',
+    expect: 404, // ADDED 2026-12-22: status the page documents
   },
   {
     label: 'Single-route mode — the info envelope',
@@ -376,12 +386,14 @@ const ENDPOINT_PROBES: Probe[] = [
     url: SNIPPET_RUNTIME.singleRoute,
     body: { method: 'info' },
     docSays: 'one POST {basePath} accepting a JSON envelope { method, params, body }.',
+    expect: 200, // ADDED 2026-12-22: status the page documents
   },
   {
     label: 'Single-route mode — GET /info',
     method: 'GET',
     url: `${SNIPPET_RUNTIME.singleRoute}/info`,
     docSays: 'a multi-route provider against a single-route Runtime 404s on GET {basePath}/info.',
+    expect: 404, // ADDED 2026-12-22: status the page documents
   },
 ];
 
@@ -407,14 +419,6 @@ export class RuntimeEndpointsDemo {
 })
 export class CustomAgentDemo {
   protected readonly agents = FACTORY_AGENTS;
-}
-
-@Component({
-  imports: [DemoFrame, AgentPickerChatComponent],
-  template: `<app-demo-frame backTo="/backend/custom-ag-ui-agent"><app-agent-picker-chat [agents]="agents" /></app-demo-frame>`,
-})
-export class CustomAgUiAgentDemo {
-  protected readonly agents = CUSTOM_AG_UI_AGENTS;
 }
 
 @Component({
@@ -472,3 +476,36 @@ export class ComponentsDemo {
     if (typeof window !== 'undefined') window.location.replace('http://localhost:4352/');
   }
 }
+
+// ADDED 2026-12-22 (owner's page list): Multimodal Attachments, Voice, A2UI, Open Generative UI, Authentication.
+@Component({
+  imports: [DemoFrame, MediaChatComponent],
+  template: `<app-demo-frame backTo="/multimodal-attachments"><app-media-chat /></app-demo-frame>`,
+})
+export class MultimodalAttachmentsDemo {}
+
+@Component({
+  imports: [DemoFrame, VoiceChatComponent],
+  template: `<app-demo-frame backTo="/voice"><app-voice-chat /></app-demo-frame>`,
+})
+export class VoiceDemo {}
+
+// The route gives this demo its own CopilotKit (features/a2ui/a2ui.config.ts, app.routes.ts).
+@Component({
+  imports: [DemoFrame, CopilotChat],
+  template: `<app-demo-frame backTo="/generative-ui/a2ui"><div class="h-full"><copilot-chat /></div></app-demo-frame>`,
+})
+export class A2uiDemo {}
+
+// The route takes the page's app.config.ts providers (features/open-generative-ui/app.config.ts).
+@Component({
+  imports: [DemoFrame, CopilotChat],
+  template: `<app-demo-frame backTo="/generative-ui/open-generative-ui"><div class="h-full"><copilot-chat /></div></app-demo-frame>`,
+})
+export class OpenGenerativeUiDemo {}
+
+@Component({
+  imports: [DemoFrame, AuthChatComponent],
+  template: `<app-demo-frame backTo="/auth"><app-auth-chat /></app-demo-frame>`,
+})
+export class AuthDemo {}

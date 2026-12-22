@@ -34,6 +34,7 @@
     "@copilotkit/angular": "^0.7.0",
     "@copilotkit/runtime": "^1.92.0",
     "@copilotkit/sqlite-runner": "^1.92.0",
+    "@copilotkit/voice": "^1.93.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@tanstack/ai": "^1.11.0",
     "@tanstack/ai-anthropic": "^1.2.4",

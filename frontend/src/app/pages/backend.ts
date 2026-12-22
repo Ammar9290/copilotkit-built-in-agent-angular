@@ -129,40 +129,6 @@ export class CustomAgentPage {}
 @Component({
   imports: [RouteHeader, Panel, TryIt, SourceCode, DocSnippetView],
   template: `
-    <app-route-header path="/backend/custom-ag-ui-agent" />
-    <div class="space-y-6">
-      <ui-try-it>
-        <p>Open the demo and send <em>hello</em>.</p>
-        <p class="mt-2">
-          <strong>Pass:</strong> the agent replies <code>You said: hello</code> — the page's own check.
-        </p>
-      </ui-try-it>
-
-      <ui-panel heading="Install">
-        <ui-doc-snippet page="angular__backend__custom-ag-ui-agent" heading="Install"
-          mounted="@ag-ui/client resolves to 1.0.5, the version @copilotkit/runtime depends on" />
-        <p class="mt-2 text-sm">
-          The page pins <code>@ag-ui/client@1.0.2</code>, but tells you to install the version your
-          runtime depends on. Here that is 1.0.5, so the pinned command would install a second copy.
-        </p>
-      </ui-panel>
-
-      <ui-panel heading="EchoAgent and SupportAgent">
-        <ui-source path="backend/custom-ag-ui-agent.ts" />
-      </ui-panel>
-
-      <ui-panel heading="Quoted, not mounted">
-        <ui-doc-snippet page="angular__backend__custom-ag-ui-agent" heading="Remote agents: use \`HttpAgent\`"
-          reason="process.env.AGENT_URL — no AG-UI service runs for this harness." />
-      </ui-panel>
-    </div>
-  `,
-})
-export class CustomAgUiAgentPage {}
-
-@Component({
-  imports: [RouteHeader, Panel, TryIt, SourceCode, DocSnippetView],
-  template: `
     <app-route-header path="/backend/agent-runner" />
     <div class="space-y-6">
       <ui-try-it>
@@ -170,8 +136,9 @@ export class CustomAgUiAgentPage {}
         <ul class="mt-2 list-disc space-y-1 pl-5">
           <li><strong>Choosing a runner, Bounding, MyRunner:</strong> ordinary replies.</li>
           <li>
-            <strong>SqliteAgentRunner:</strong> expected to fail — the runtime log says
-            <code>Cannot open database because the directory does not exist</code>.
+            <strong>SqliteAgentRunner:</strong> as published it fails to start —
+            <code>Cannot open database because the directory does not exist</code> — until
+            <code>./data</code> exists (start-all.sh creates it).
           </li>
           <li>
             <strong>supersede:</strong> send a second message while the first reply streams. The page

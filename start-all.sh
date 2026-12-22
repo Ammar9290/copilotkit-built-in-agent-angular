@@ -16,6 +16,9 @@
 # CPK_INTELLIGENCE_API_KEY); see frontend/example.env. A missing .env starts the servers without keys.
 cd "$(dirname "$0")"
 mkdir -p logs
+# ADDED 2026-12-22: the AgentRunner page's SqliteAgentRunner uses dbPath "./data/threads.db" and never says to
+# create ./data; without it the runner fails to start ("Cannot open database because the directory does not exist").
+mkdir -p frontend/data
 
 (cd mcp-server && npx tsx server.ts > ../logs/mcp-8460.log 2>&1) &
 (cd frontend && npx tsx --env-file-if-exists=.env server.ts > ../logs/runtime-8450.log 2>&1) &
